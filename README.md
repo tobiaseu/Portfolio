@@ -20,6 +20,14 @@ Every project uses the same template (`openProject` in `index.html`): one horizo
 
 Serve the folder with any static server (e.g. `python3 -m http.server`) and open it in a browser.
 
+## Home
+
+The home is a story in stops (`BEATS` in `index.html`): sphere, me, tangible forms, island, people, selected cases. One scroll gesture moves one stop; after the selected cases the scroll is free. Each sentence has its own image (`VS_AT`).
+
+## Addresses
+
+Every page and project has its own address (`#/cases`, `#/hive`), so it can be shared and the Back button works.
+
 ## Status
 
-First draft. Projects 6–14 are placeholders; `video/teaser.mp4` is still missing.
+`video/teaser.mp4` is still missing: when it is ready, add `src` to `#vid`.
