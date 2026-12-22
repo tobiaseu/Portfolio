@@ -15,14 +15,15 @@
 <!-- Google Search Console: paste the verification meta tag here if you use the "HTML tag" method -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Person","@id":"https://tobiaseu.com/#me","name":"Tobia Seu","url":"https://tobiaseu.com/","image":"https://tobiaseu.com/img/og.jpg","email":"mailto:info@tobiaseu.com","jobTitle":"UX/UI and Product Designer","knowsAbout":["UX design","UI design","Interaction design","Product design","HMI design","Exhibition design"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Politecnico di Torino"},"address":{"@type":"PostalAddress","addressLocality":"Torino","addressRegion":"Piemonte","addressCountry":"IT"},"homeLocation":{"@type":"City","name":"Turin"}},
+{"@type":"Person","@id":"https://tobiaseu.com/#me","name":"Tobia Seu","url":"https://tobiaseu.com/","image":"https://tobiaseu.com/img/og.jpg","email":"mailto:info@tobiaseu.com","jobTitle":"UX/UI, Product and Systemic Designer","knowsAbout":["UX design","UI design","Interaction design","Product design","HMI design","Exhibition design"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Politecnico di Torino"},{"@type":"CollegeOrUniversity","name":"Università degli Studi di Ferrara"}],"address":{"@type":"PostalAddress","addressLocality":"Torino","addressRegion":"Piemonte","addressCountry":"IT"},"homeLocation":{"@type":"City","name":"Turin"}},
 {"@type":"WebSite","@id":"https://tobiaseu.com/#site","url":"https://tobiaseu.com/","name":"Tobia Seu","inLanguage":"en","author":{"@id":"https://tobiaseu.com/#me"}}
 ]}
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Cpath d='M9 9h14v3.2h-5.4V24h-3.2V12.2H9z' fill='%23fff'/%3E%3C/svg%3E">
 
 <title>Tobia Seu · UX/UI & Product Designer in Turin (Torino)</title>
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/akzidenz-grotesk-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/akzidenz-grotesk-medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/playfair-display-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/web/tobia.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -62,8 +63,8 @@ document.getElementById('mbcopy').onclick=function(){var t=this,u='https://tobia
 })();
 </script>
 <style>
-:root{--gx:3rem;--gy:1.5rem;--ctl:40px;--tsw:156px;--bg:#F7F7F9;--text:#111;--muted:#5a5a5a;--border:rgba(17,17,17,.16);--nav:rgba(255,255,255,.78);--card:#111;--ctext:#fff;--gc:rgba(0,0,0,.11);--fbg:#fff}
-html.dark{--bg:#111;--text:#F7F7F9;--muted:#a5a5a5;--border:rgba(255,255,255,.22);--nav:rgba(30,30,30,.78);--card:#f4f4f2;--ctext:#111;--gc:rgba(255,255,255,.13);--fbg:#111}
+:root{--pad:max(6.6vw,6.5rem);--gx:3rem;--gy:1.5rem;--ctl:40px;--tsw:156px;--bg:#F7F7F9;--text:#111;--muted:#5a5a5a;--border:rgba(17,17,17,.16);--nav:rgba(255,255,255,.88);--card:#111;--ctext:#fff;--gc:rgba(0,0,0,.11);--fbg:var(--bg)}
+html.dark{--bg:#111;--text:#F7F7F9;--muted:#a5a5a5;--border:rgba(255,255,255,.22);--nav:rgba(30,30,30,.88);--card:#f4f4f2;--ctext:#111;--gc:rgba(255,255,255,.13)}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg);scrollbar-gutter:stable}
 html.lock{overflow:hidden}
@@ -87,11 +88,17 @@ body.no-cur,body.no-cur *{cursor:none!important}
 /* ---------- header ---------- */
 header{position:fixed;top:0;left:0;width:100%;padding:var(--gy) var(--gx);display:flex;justify-content:space-between;align-items:center;z-index:200;pointer-events:none}
 header>*{pointer-events:auto}
-.logo{font-weight:700;font-size:.75rem;letter-spacing:.14em;cursor:pointer;transition:color .3s}
-body.vfull .logo{color:#fff}
+.logo{color:inherit;text-decoration:none;font-weight:700;font-size:.75rem;letter-spacing:.14em;cursor:pointer;transition:color .3s}
+/* sopra un'immagine a tutto schermo i comandi passano ai colori chiari, tutti insieme */
+header{color:var(--text)}
+body.vfull header,body.vfull .theme-switch{--bg:#111;--text:#fff;--muted:rgba(255,255,255,.82);--border:rgba(255,255,255,.3);--nav:rgba(20,20,22,.5)}
+/* nelle pagine che scorrono il testo non passa piu' sotto logo e menu */
+header::before{content:'';position:absolute;z-index:-1;inset:0 0 auto;height:calc(var(--gy)*2 + var(--ctl) + 1.6rem);background:linear-gradient(to bottom,var(--bg) 62%,transparent);opacity:0;transition:opacity .3s;pointer-events:none}
+body.hdr header::before{opacity:1}
+a:focus-visible,button:focus-visible{outline:2px solid var(--text);outline-offset:4px}
 .nav-pill{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;height:var(--ctl);gap:1.8rem;padding:0 1.75rem;font-size:.8rem;font-weight:500;background:var(--nav);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:999px}
-.nav-pill span{cursor:pointer;opacity:.35;transition:opacity .3s}
-.nav-pill span.on,.nav-pill span:hover{opacity:1}
+.nav-pill a{color:inherit;text-decoration:none;opacity:.62;transition:opacity .3s}
+.nav-pill a.on,.nav-pill a:hover{opacity:1}
 
 /* gruppo a destra: lingua + Ciao, tutti alti quanto il menu e l'interruttore del tema */
 .hr{display:flex;align-items:center;gap:.6rem}
@@ -113,8 +120,10 @@ html:not(.dark) .theme-switch [data-t=light],html.dark .theme-switch [data-t=dar
 .theme-switch button{display:flex;align-items:center;justify-content:center;overflow:hidden}
 .theme-switch button i{font-style:normal}
 .theme-switch .lb{display:inline-block;max-width:6em;margin-left:.3em;overflow:hidden;transition:max-width .45s cubic-bezier(.23,1,.32,1),opacity .3s,margin .45s}
-html.tsc{--tsw:78px}
-html.tsc .theme-switch .lb{max-width:0;margin-left:0;opacity:0}
+html.tsc{--tsw:var(--ctl)}
+html.tsc .theme-switch{padding:0;grid-template-columns:1fr}
+html.tsc .theme-switch .ts-thumb,html.tsc .theme-switch .lb,html.tsc:not(.dark) .theme-switch [data-t=light],html.tsc.dark .theme-switch [data-t=dark]{display:none}
+html.tsc .theme-switch button{height:100%;padding:0;font-size:.95rem;color:var(--text)}
 
 /* ---------- cursore "drag" ---------- */
 #cur{position:fixed;left:0;top:0;z-index:400;pointer-events:none;opacity:0;transition:opacity .25s;will-change:transform}
@@ -136,7 +145,7 @@ body:not([data-page=home]) .page.sub{animation:in .7s ease}
 @keyframes in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 
 /* ---------- HOME: hero con sfera ---------- */
-.pin-wrap{height:1090vh;position:relative}
+.pin-wrap{height:780vh;position:relative}
 .viewport{user-select:none;-webkit-user-select:none;position:sticky;top:0;height:100vh;overflow:hidden;touch-action:pan-y}
 .scene{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 50%;transform-style:preserve-3d;z-index:2}
 .hub{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
@@ -196,12 +205,15 @@ body.focus .fnav{opacity:1;visibility:visible}
 @media(max-width:760px){#fprev,#fnext{display:none}}
 .hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:20;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);pointer-events:none;text-align:center}
 #closehint{display:none}
+.hello{position:absolute;right:var(--gx);bottom:calc(var(--gy) + .2rem);z-index:20;text-align:right;pointer-events:none;font-size:1rem;line-height:1.35;transition:opacity .6s}
+.hello h1{margin:0;font:inherit;font-weight:700}.hello p{margin:0;color:var(--muted)}
+body.pre .hello,body.focus .hello{opacity:0!important}
 /* card aperta: le azioni stanno fuori, sotto la card, centrate (ritorno a sinistra, progetto a destra) */
 #fcta{left:50%;top:calc(50vh + 234px);transform:translateX(-50%);display:flex;gap:12px;z-index:170}
 #fcta:active{transform:translateX(-50%)}
 #fcta .btn,#fcta .btn-o{padding:.8rem 1.6rem;font-size:.85rem;white-space:nowrap}
 body.focus #hint{visibility:hidden}
-.copy{position:absolute;left:6vw;top:50%;width:min(42vw,520px);z-index:10;pointer-events:none}
+.copy{position:absolute;left:var(--pad);top:50%;width:min(42vw,520px);z-index:10;pointer-events:none}
 .copy a,.copy button{pointer-events:auto}
 .copy h1{font-size:clamp(2rem,4.5vw,3.5rem);font-weight:500;letter-spacing:-.02em;margin:0 0 1rem;line-height:1}
 .copy p{color:var(--muted);line-height:1.65;max-width:38ch;margin:0 0 1.5rem}
@@ -210,21 +222,22 @@ body.focus #hint{visibility:hidden}
 .rw{display:inline-block;height:1.2em;overflow:hidden;vertical-align:bottom;transition:width .7s cubic-bezier(.7,0,.3,1)}
 .rw b{display:flex;flex-direction:column;align-items:flex-start;font-weight:inherit;transition:transform .7s cubic-bezier(.7,0,.3,1)}
 .rw i{font-style:normal;line-height:1.2;white-space:nowrap}
-.copy .big{font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.05;letter-spacing:-.02em;font-weight:500}
+.c-cta{display:flex;gap:.7rem;flex-wrap:wrap}
+.copy .big{white-space:nowrap;font-size:clamp(2rem,3.9vw,4.4rem);line-height:1.05;letter-spacing:-.02em;font-weight:500}
 
 /* finestra video teaser */
 .vwin{position:absolute;left:0;top:0;width:100%;height:100%;z-index:6;background:#15151a;overflow:hidden;pointer-events:none}
 .vwin video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* in attesa dei video: le foto dei progetti si susseguono con lo scroll (lente, veloci, poi di nuovo lente) */
 .vshow{position:absolute;inset:0}
-.vshow i{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.04);transition:opacity .4s ease,transform 1.6s cubic-bezier(.23,1,.32,1)}
+.vshow i{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.04);transition:opacity .3s ease,transform 1.6s cubic-bezier(.23,1,.32,1)}
 .vshow i.on{opacity:1;transform:none}
 .vshow i:last-child{transform:none}
-.vshow::after{content:'';position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 50%,rgba(0,0,0,.42),rgba(0,0,0,.18));opacity:calc(1 - var(--z,0))}
+.vshow::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.56);opacity:var(--d,0)}
 .vshow::before{content:'';position:absolute;left:0;right:0;bottom:0;height:62%;z-index:1;background:linear-gradient(to top,#000,rgba(0,0,0,.7) 34%,rgba(0,0,0,0));opacity:var(--z,0)}
 .vwin.ok .vshow{display:none}
-.v-cap{position:absolute;left:6vw;right:6vw;top:50%;text-align:center;color:#fff;font-size:clamp(2rem,5vw,4rem);line-height:1.05;letter-spacing:-.02em;font-weight:500;opacity:0}
-.v-chips{position:absolute;left:6vw;right:6vw;top:calc(50% + clamp(3.4rem,7vw,6rem));display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;opacity:0}
+.v-cap{position:absolute;left:var(--pad);right:var(--pad);top:50%;text-align:center;color:#fff;font-size:clamp(2rem,5vw,4rem);line-height:1.05;letter-spacing:-.02em;font-weight:500;opacity:0}
+.v-chips{position:absolute;left:6vw;right:6vw;top:calc(50% + clamp(3.4rem,7vw,6rem));display:flex;justify-content:center;gap:.5rem 2.2rem;flex-wrap:wrap;opacity:0;color:#fff;font-size:1rem;font-weight:500}
 
 :root{--k:1}
 /* card di progetto (stessa card della sfera) */
@@ -261,7 +274,7 @@ body.focus #hint{visibility:hidden}
 .lv-l{position:absolute;top:-20%;bottom:-20%;left:var(--lx);width:calc(var(--lw)*1.4 + 20px);transform:translateX(-50%);opacity:calc(var(--lo)*.55);filter:blur(10px);
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.85) 28%,rgba(20,20,20,.35) 50%,rgba(255,255,255,.85) 72%,transparent)}
 @media (hover:none),(max-width:760px){.lrow{grid-template-columns:40px 1fr auto 24px;height:var(--rh,64px)}.lrow .lv{display:none}.lrow .c{font-size:.8rem}}
-.lrow .n{font:.75rem ui-monospace,monospace;opacity:.5}
+.lrow .n{font:500 .75rem var(--sans);font-variant-numeric:tabular-nums;opacity:.5}
 .lrow h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0;font-size:clamp(1rem,2vw,1.7rem);font-weight:500;letter-spacing:-.02em}
 .lrow .c{font-size:.9rem;opacity:.65}
 .lrow .a{text-align:right}
@@ -274,14 +287,14 @@ body[data-view=list] .pgrid{display:none}
 .sec-copy{position:absolute;left:8vw;top:50%;transform:translateY(-50%);width:min(24vw,350px);z-index:5}
 .sec-copy h2{margin:0 0 1.2rem;font-size:clamp(2.2rem,4.6vw,4.2rem);font-weight:500;letter-spacing:-.03em;line-height:1}
 .sec-copy p.l2{color:var(--muted);line-height:1.65;margin:0 0 1.6rem}
-.a-count{display:block;margin-top:1.6rem;font:.75rem ui-monospace,monospace;color:var(--muted)}
+.a-count{display:block;margin-top:1.6rem;font:500 .75rem var(--sans);font-variant-numeric:tabular-nums;color:var(--muted)}
 .works{position:absolute;inset:0;z-index:8;pointer-events:none}
 
 .works.live .car{pointer-events:auto}
-.w-head{position:absolute;left:0;right:0;top:12vh;text-align:center}
-.w-head h2{margin:0;font-size:clamp(2.2rem,4.6vw,4rem);font-weight:500;letter-spacing:-.03em;line-height:1}
+.w-head{position:absolute;left:0;right:0;top:calc(var(--gy)*2 + var(--ctl) + 3.4vh);text-align:center}
+.w-head h2{margin:0;font-size:clamp(2rem,min(4.6vw,7vh),4rem);font-weight:500;letter-spacing:-.03em;line-height:1}
 .w-head .kicker{margin-bottom:.8rem}
-.car{perspective:1500px;perspective-origin:50% 50%;position:absolute;left:0;right:0;top:56%;height:var(--sh,520px);margin-top:calc(var(--sh,520px)/-2);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.car{perspective:1500px;perspective-origin:50% 50%;position:absolute;left:0;right:0;top:57%;height:var(--sh,520px);margin-top:calc(var(--sh,520px)/-2);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .ls{position:absolute;left:50%;top:0;width:var(--sw,1000px);height:var(--sh,520px);margin-left:calc(var(--sw,1000px)/-2);border-radius:0;background:#000;color:#fff;padding:0;overflow:hidden;display:flex;flex-direction:column;gap:0;box-shadow:0 30px 70px rgba(0,0,0,.2);cursor:pointer;will-change:transform,opacity}
 .ls .photo{flex:1;min-height:0}
 .ls .lcap{position:absolute;left:0;right:0;bottom:0;height:auto!important;padding:120px 26px 22px!important;align-items:flex-end!important;background:linear-gradient(to top,#000,rgba(0,0,0,.7) 34%,rgba(0,0,0,0))}
@@ -289,7 +302,7 @@ body[data-view=list] .pgrid{display:none}
 .ls .lcap b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:600 42px/1 var(--sans);letter-spacing:-.03em;text-wrap:balance;max-width:12ch}
 .ls .lcap i{display:block;font-size:15px;font-style:normal;opacity:.7}
 .ls .lcap div:last-child{display:flex;align-items:center;gap:1.4rem}
-.ls .lcap em{font:14px ui-monospace,monospace;opacity:.45;font-style:normal}
+.ls .lcap em{font:500 14px var(--sans);font-variant-numeric:tabular-nums;opacity:.45;font-style:normal}
 .ls .btn{font-size:14px;padding:.75rem 1.4rem}
 .ls .btn{background:transparent;color:#fff;border:1.5px solid #fff}
 .ls .btn:hover{background:#fff;color:#000}
@@ -321,24 +334,24 @@ html.dark .xp-icon{filter:invert(1)}
 /* card (Tobia, 29/10): titolo, sotto la disciplina, in basso a sinistra il tipo di progetto; l'anno e' una pillola sottile in alto a destra */
 .cap small,.lcap small{margin:10px 0 0}
 .cap .ct,.lcap .ct{position:absolute;right:30px;bottom:28px;font:500 16px var(--sans);letter-spacing:.01em;opacity:.66;text-align:right;max-width:40%}
-.ls .lcap .ct{position:static;display:block;margin-top:12px;font-size:14px;text-align:left}
-.ypill{position:absolute;z-index:2;top:24px;right:24px;padding:8px 20px 9px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);background:rgba(0,0,0,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:600 24px/1 var(--sans);letter-spacing:.01em;font-variant-numeric:tabular-nums;pointer-events:none}
+.ls .lcap .ct{position:static;display:block;margin-top:4px;font-size:15px;text-align:left;max-width:none;white-space:nowrap}
+.ls .lcap>div:first-child{min-width:0;flex:1}.ls .lcap em{opacity:.8}
+.ypill{position:absolute;z-index:2;top:24px;right:24px;padding:8px 20px 9px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);background:rgba(0,0,0,.6);color:#fff;font:600 24px/1 var(--sans);letter-spacing:.01em;font-variant-numeric:tabular-nums;pointer-events:none}
 .ls .ypill{top:20px;right:20px;font-size:19px;padding:7px 16px 8px}
-.lite .ypill{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.35)}
 .llist.home{position:absolute;left:51vw;right:6vw;top:50%;transform:translateY(-50%)}
-.arch-wrap{height:420vh}
+.arch-wrap{height:340vh}
 .arch-vp{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--bg);transition:background .5s}
-.arch-copy{position:absolute;left:9vw;top:50%;transform:translateY(-50%);width:min(34vw,460px);z-index:5}
+.arch-copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);width:min(34vw,460px);z-index:5}
 .arch-copy h2{margin:0 0 1.2rem;font-size:clamp(2.4rem,5.4vw,4.6rem);font-weight:500;letter-spacing:-.03em;line-height:1}
 .arch-copy p.l2{color:var(--muted);line-height:1.65;max-width:38ch;margin:0 0 1.8rem}
-.stack{position:absolute;right:9vw;top:50%;width:min(44vw,600px);height:min(54vh,420px);transform:translateY(-50%);perspective:1400px}
-.acard{position:absolute;inset:0;border-radius:0;overflow:hidden;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.25);will-change:transform,opacity;color:#fff}
+.stack{position:absolute;right:var(--pad);top:50%;width:min(44vw,600px);height:min(54vh,420px);transform:translateY(-50%);perspective:1400px}
+.acard{position:absolute;inset:0;border-radius:0;overflow:hidden;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.25);will-change:transform,opacity;color:#fff;cursor:pointer}
 .acard .ph{position:absolute;inset:0;background-size:cover;background-position:center}
 .acard::after{content:'';position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,#000,rgba(0,0,0,0))}
 .acard .am{position:absolute;z-index:2;left:1.4rem;bottom:1.2rem;display:flex;flex-direction:column;color:#fff}
 .acard .am small{font-size:.8rem;opacity:.72;margin-bottom:.35rem}
 .acard .am b{display:block;font-size:1.4rem;font-weight:600;letter-spacing:-.03em;line-height:1}
-.acard .an{position:absolute;z-index:2;right:1.4rem;bottom:1.2rem;color:#fff;opacity:.72;font:.7rem ui-monospace,monospace;letter-spacing:.12em}
+.acard .an{position:absolute;z-index:2;right:1.4rem;bottom:1.2rem;color:#fff;opacity:.72;font:500 .7rem var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.12em}
 /* pagine Cases / Archive */
 .tools-row{display:flex;gap:1.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:2.5rem}
 .tools-row .vt{margin:0}
@@ -360,6 +373,8 @@ html.dark .xp-icon{filter:invert(1)}
 .pgrid{--pk:.5;display:grid;gap:44px 24px;justify-content:space-between}
 .pgrid .pcw{width:calc(660px*var(--pk));height:calc(440px*var(--pk))}
 .pgrid .pc{transform:scale(var(--pk))}
+/* nelle card piccole i testi secondari restano leggibili (circa 11-12px reali) */
+.pgrid .cap small{font-size:25px}.pgrid .cap .ct{font-size:25px;bottom:26px;max-width:none;white-space:nowrap}.pgrid .cap b{font-size:66px;max-width:92%}.pgrid .ypill{font-size:27px}
 /* pagina progetto */
 .pj-hero{aspect-ratio:16/8;border-radius:0;background-size:cover;background-position:center;background-color:#555;margin:2.5rem 0}
 .pj-cols{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
@@ -375,7 +390,7 @@ html.dark .xp-icon{filter:invert(1)}
 .mq span{padding-right:2.5rem}
 .mq span.s{opacity:.3}
 @keyframes mq{to{transform:translateX(-50%)}}
-.pre-body{padding:7rem 6vw 0;display:grid;grid-template-columns:1.1fr 1fr;gap:4rem}
+.pre-body{padding:7rem var(--pad) 0;display:grid;grid-template-columns:1.1fr 1fr;gap:4rem}
 .pre-body h2{margin:0;font-size:clamp(2.4rem,6vw,5rem);font-weight:500;letter-spacing:-.03em;line-height:1}
 .pre-list{display:flex;flex-direction:column}
 .pre-item{padding:1.4rem 0;border-top:1px solid var(--border)}
@@ -386,7 +401,7 @@ html.dark .xp-icon{filter:invert(1)}
 @media(max-width:800px){.pre-body{grid-template-columns:1fr;gap:2.5rem}}
 
 /* ---------- Cases / Archive / Framework ---------- */
-.sub{padding:9rem 6vw 6rem;min-height:100vh;background:var(--bg)}
+.sub{padding:9rem var(--pad) 6rem;min-height:100vh;background:var(--bg)}
 .sub h1{font-size:clamp(2.6rem,7vw,5.5rem);font-weight:500;letter-spacing:-.03em;line-height:1;margin:0 0 1rem}
 .lead{color:var(--muted);max-width:48ch;line-height:1.65;margin:0 0 3.5rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.4rem}
@@ -399,11 +414,17 @@ html.dark .xp-icon{filter:invert(1)}
 .case h3{margin:0;font-size:1.1rem}.case p{margin:.25rem 0 0;font-size:.85rem;opacity:.8}
 .row{display:grid;grid-template-columns:80px 1fr 1.4fr;gap:2rem;align-items:baseline;padding:2rem 0;border-top:1px solid var(--border)}
 .row:last-child{border-bottom:1px solid var(--border)}
-.row .n{font:.8rem ui-monospace,monospace;color:var(--muted)}
+.row .n{font:500 .8rem var(--sans);font-variant-numeric:tabular-nums;color:var(--muted)}
 .row h3{margin:0;font-size:clamp(1.5rem,3vw,2.3rem);font-weight:500}
 .row p{margin:0;color:var(--muted);line-height:1.65}
 @media(max-width:760px){.row{grid-template-columns:1fr;gap:.5rem}}
 
+.row.fw{grid-template-columns:48px minmax(0,1fr) minmax(0,1.25fr);gap:clamp(1.5rem,4vw,5rem);align-items:center;padding:1.6rem 0}
+.row.fw .n{align-self:start;padding-top:.7rem}.row.fw h3{margin-bottom:.7rem;font-size:clamp(1.9rem,3.4vw,3.2rem);letter-spacing:-.03em;line-height:1}.row.fw p{max-width:34ch}
+.fw-c{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.6rem;align-items:end;color:inherit;text-decoration:none}
+.fw-ph{aspect-ratio:3/2;background-size:cover;background-position:center;background-color:#555;transition:transform .5s cubic-bezier(.23,1,.32,1)}.fw-c:hover .fw-ph{transform:translateY(-4px)}
+.fw-t{display:block;line-height:1.5}.fw-t small{display:block;color:var(--muted);font-size:.8rem}.fw-t b{display:block;margin:.15rem 0 .5rem;font-size:1.15rem;font-weight:600;letter-spacing:-.02em}.fw-t span{color:var(--muted);font-size:.9rem}
+.fw-c:hover b{text-decoration:underline;text-underline-offset:4px}.fw-cta{margin-top:3.5rem}
 /* ---------- About ---------- */
 /* CV: loghi monocolore delle istituzioni (vuoti dove manca il logo) */
 .who{display:flex;gap:1.1rem;align-items:flex-start}
@@ -435,13 +456,13 @@ html.dark .xp-icon{filter:invert(1)}
 .ab-t h3{margin:3rem 0 1rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .tags{display:flex;gap:.6rem;flex-wrap:wrap}.tags span{padding:.5rem 1.1rem;border:1px solid var(--border);border-radius:999px;font-size:.85rem}
 @media(max-width:800px){.ab{grid-template-columns:1fr;gap:2.5rem}}
-.ab-sec{padding:8rem 0 6rem;border-top:1px solid var(--border);min-height:80vh}
+.ab-sec{padding:6.5rem 0 1rem}
 .ab-sec.first{border:0;padding-top:0;min-height:0}
 .ab-head{margin-bottom:3rem}.ab-head h2,.ab-cta h2{margin:0;font-size:clamp(2.4rem,6vw,5rem);font-weight:500;letter-spacing:-.03em;line-height:1}
-.hintscroll{font:.72rem ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;margin-top:3rem!important}
+.hintscroll{font:500 .72rem var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.1em;text-transform:uppercase;margin-top:3rem!important}
 .cvrow{display:grid;grid-template-columns:170px 1fr 1.3fr;gap:2rem;align-items:start;padding:1.8rem 0;border-top:1px solid var(--border)}
 .cv .cvrow:last-child{border-bottom:1px solid var(--border)}
-.cvrow .y{font:.8rem ui-monospace,monospace;color:var(--muted)}
+.cvrow .y{font:500 .8rem var(--sans);font-variant-numeric:tabular-nums;color:var(--muted)}
 .cvrow h3{margin:0 0 .3rem;font-size:clamp(1.3rem,2.4vw,1.9rem);font-weight:500;letter-spacing:-.02em}
 .cvrow .w{color:var(--muted);font-size:.9rem}
 .cvrow p{margin:0;color:var(--muted);line-height:1.65}
@@ -453,7 +474,7 @@ html.dark .xp-icon{filter:invert(1)}
 .rv.in{opacity:1;transform:none}
 @media(max-width:760px){.cvrow{grid-template-columns:1fr;gap:.5rem}}
 /* ---------- footer ---------- */
-footer{background:var(--fbg);color:var(--text);border-top:1px solid var(--border);padding:3.5rem 6vw 4rem;position:relative;z-index:40;transition:background .5s,color .5s}
+footer{background:var(--fbg);color:var(--text);border-top:1px solid var(--border);padding:3.5rem var(--pad) 2rem;position:relative;z-index:40;transition:background .5s,color .5s}
 .ab-talk{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.6rem;padding-top:7rem;padding-bottom:7rem}
 .ab-talk .kicker{margin:0}
 .ab-talk h2{margin:0;font-size:clamp(2.6rem,7vw,6rem);font-weight:500;letter-spacing:-.03em;line-height:1}
@@ -462,7 +483,7 @@ footer{background:var(--fbg);color:var(--text);border-top:1px solid var(--border
 .ab-talk .mail{color:var(--muted);font-size:.9rem;text-decoration:none}.ab-talk .mail:hover{color:var(--text);text-decoration:underline}
 /* ===== About v2 (Tobia, 31/10): foto verticale che sta nello schermo, anni come le pill delle card, tool con livello a punti come nel CV ===== */
 :root{--ph:#ECECEF}html.dark{--ph:#1F1F22}
-.ab-hero{padding-top:0;padding-bottom:4rem;min-height:calc(100svh - 9rem);display:flex;align-items:center}
+.ab-hero{padding-top:0;padding-bottom:2rem;min-height:calc(100svh - 9rem);display:flex;align-items:center}
 .ab-hero .ab{grid-template-columns:auto minmax(0,1fr);gap:clamp(2.5rem,5vw,6rem);align-items:center;width:100%}
 .ab-ph{position:relative;top:auto;margin:0;height:min(calc(100svh - 13rem),740px);min-height:420px;aspect-ratio:4/5;background:var(--ph);overflow:hidden}
 .ab-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
@@ -513,7 +534,7 @@ footer .btn{margin-top:2rem;padding:.8rem 1.5rem;font-size:.9rem}
 .cols h4{margin:0 0 1rem;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .cols a,.cols span{display:block;margin-bottom:.5rem;color:var(--text);text-decoration:none;cursor:pointer;font-size:.95rem}
 .cols a:hover,.cols .l:hover{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:2px;text-underline-offset:4px}
-.fb{display:flex;justify-content:space-between;align-items:center;font:.72rem ui-monospace,monospace;color:var(--muted)}
+.fb{display:flex;justify-content:space-between;align-items:center;font:500 .72rem var(--sans);font-variant-numeric:tabular-nums;color:var(--muted)}
 .fb button{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:none;color:var(--text);cursor:pointer}
 .btn:active,.btn-o:active,.chip:active,.fnav:active{transform:scale(.97);transition-duration:.1s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}.rv{transform:none}}
@@ -521,17 +542,18 @@ footer .btn{margin-top:2rem;padding:.8rem 1.5rem;font-size:.9rem}
 @keyframes hl{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 #rail{position:fixed;right:28px;top:50%;transform:translateY(-50%);z-index:150;display:none;flex-direction:column;gap:6px;align-items:flex-end}
 body[data-page=home] #rail{display:flex}
-#rail{mix-blend-mode:difference}#rail button{color:#bbb}#rail button.on{color:#fff}#rail button:hover{color:#fff}
 body.focus #rail,body.vfull #rail{opacity:0;pointer-events:none}
 #rail{transition:opacity .4s cubic-bezier(.23,1,.32,1)}
 #rail button{display:flex;align-items:center;gap:12px;padding:6px 0;border:0;background:none;cursor:pointer;color:var(--muted);font:500 .68rem var(--sans);letter-spacing:.14em;text-transform:uppercase}
 #rail button span{opacity:0;transform:translateX(6px);transition:opacity .3s cubic-bezier(.23,1,.32,1),transform .3s cubic-bezier(.23,1,.32,1)}
-#rail button:hover span,#rail button.on span{opacity:1;transform:none}
+#rail button span{padding:.4rem .7rem;border-radius:999px;background:var(--text);color:var(--bg);pointer-events:none}
+#rail button:hover span,#rail button:focus-visible span{opacity:1;transform:none}
 #rail button.on{color:var(--text)}
 #rail i{width:7px;height:7px;border-radius:50%;border:1px solid currentColor;transition:transform .3s cubic-bezier(.23,1,.32,1),background .3s cubic-bezier(.23,1,.32,1)}
 #rail button.on i{background:var(--text);transform:scale(1.35)}
+#rail button:hover{color:var(--text)}
 #rail button:focus-visible{outline:2px solid var(--text);outline-offset:4px;border-radius:6px}
-#chint{position:fixed;left:50%;bottom:2rem;transform:translateX(-50%);z-index:150;font:.7rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);opacity:0;pointer-events:none;transition:opacity .5s cubic-bezier(.23,1,.32,1)}
+#chint{position:fixed;left:50%;bottom:2rem;transform:translateX(-50%);z-index:150;font:500 .7rem var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);opacity:0;pointer-events:none;transition:opacity .5s cubic-bezier(.23,1,.32,1)}
 #chint.on{opacity:1}
 @media (max-width:900px){#rail{display:none!important}}
 .photo{position:relative}
@@ -540,13 +562,14 @@ body[data-page=project] #project{padding:0;min-height:0}
 html:has(body[data-page=project]),body[data-page=project]{overscroll-behavior-y:none}   /* a fine corsa la striscia non rimbalza su e giu' */
 .xp{position:relative}
 .xp-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.xp-track{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:stretch;gap:clamp(28px,3vw,56px);padding:0 6vw;will-change:transform}
+.xp-track{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:stretch;gap:clamp(28px,3vw,56px);padding:0 var(--pad);will-change:transform}
 .xp-pan{flex:none;display:flex;flex-direction:column;padding:7.5rem 0 5.5rem}
 .xp-pan.end{justify-content:flex-end}
 /* apertura: cliente piccolo, nome enorme */
 .xp-intro{width:max-content;max-width:none;justify-content:space-between}
 .xp-intro .kicker{margin:0 0 1.2rem}
-.sub h1.xp-name,.xp-name{margin:0;font-size:clamp(3.6rem,10vw,11rem);font-weight:600;letter-spacing:-.055em;line-height:.86;white-space:normal;max-width:7.4em;text-wrap:balance}   /* titoli lunghi su piu' righe: la foto dopo si vede subito (Tobia, 29/10) */
+.sub h1.xp-name,.xp-name{margin:0;font-size:clamp(3rem,min(10vw,17svh),11rem);font-weight:600;letter-spacing:-.055em;line-height:.86;white-space:normal;max-width:7.4em;text-wrap:balance}   /* titoli lunghi su piu' righe: la foto dopo si vede subito (Tobia, 29/10) */
+.sub h1.xp-name.long{font-size:clamp(2.6rem,min(7.4vw,12svh),8rem);line-height:.92}
 .xp-lead{margin:1.6rem 0 0;max-width:32ch;font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.4;letter-spacing:-.01em;text-wrap:pretty}
 .xp-meta{display:grid;grid-template-columns:repeat(3,max-content);gap:.5rem 3rem;margin-top:2.2rem;font-size:.75rem;color:var(--muted)}
 .xp-links{display:flex;gap:.8rem;margin-top:1.6rem}
@@ -623,14 +646,14 @@ html.dark .xp-cut .fr:has(img[src*="plans-png"]){background:#f2f2f4;border-radiu
 /* righe di testo tra le immagini */
 .xp-txt{width:clamp(300px,30vw,480px)}
 .xp-txt.top{justify-content:flex-start}
-.xp-txt .num{font:.72rem ui-monospace,monospace;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.xp-txt .num{font:500 .72rem var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
 .xp-txt h2{margin:.9rem 0 1.3rem;font-size:clamp(1.7rem,2.7vw,2.9rem);font-weight:600;letter-spacing:-.04em;line-height:.98;text-wrap:balance}
 .xp-txt p{margin:0;color:var(--muted);line-height:1.7;font-size:1rem;text-wrap:pretty}
 .xp-say{width:clamp(320px,46vw,760px);justify-content:center}
 .xp-say p{margin:0;font-size:clamp(1.45rem,2.4vw,2.4rem);line-height:1.12;letter-spacing:-.035em;font-weight:500;text-wrap:balance}
 /* in breve: numeri grandi */
 .xp-data{width:clamp(340px,40vw,660px);justify-content:center}
-.xp-data .kicker{margin:0 0 1.6rem;font:.72rem ui-monospace,monospace;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.xp-data .kicker{margin:0 0 1.6rem;font:500 .72rem var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
 .xp-data>div{display:flex;justify-content:space-between;align-items:baseline;gap:2rem;padding:1rem 0;border-top:1px solid var(--border)}
 .xp-data>div:last-child{border-bottom:1px solid var(--border)}
 .xp-data>div b{font-size:clamp(1.4rem,2.3vw,2.3rem);font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
@@ -641,7 +664,7 @@ html.dark .xp-cut .fr:has(img[src*="plans-png"]){background:#f2f2f4;border-radiu
 .sys{list-style:none;margin:0;padding:0}
 .sys li{display:grid;gap:.35rem;padding:.9rem 0;border-top:1px solid var(--border);font-size:.88rem;line-height:1.5}
 .sys li:last-child{border-bottom:1px solid var(--border)}
-.sys b{font:.72rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.sys b{font:500 .72rem var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.12em;text-transform:uppercase}
 .sys span{color:var(--muted)}.sys em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
 .bl{list-style:none;margin:0;padding:0}
 .bl li{display:grid;grid-template-columns:minmax(0,1fr) 3.2rem 4.4rem;grid-template-areas:"n p m" "w w w";gap:.45rem .8rem;padding:.75rem 0;border-top:1px solid var(--border);font-size:.86rem}
@@ -665,7 +688,7 @@ html.dark .xp-cut .fr:has(img[src*="plans-png"]){background:#f2f2f4;border-radiu
 /* progetto a tutto schermo: niente header, menu, interruttore tema e footer */
 body[data-page=project] #rail,body[data-page=project] footer{display:none}
 body:not([data-page=home]) #chint{display:none}
-.xp-client{margin:0;font-size:1rem;color:var(--muted)}
+.xp-client{margin:0 0 1rem;font-size:1rem;color:var(--muted)}
 .xp-hint{display:flex;align-items:center;gap:.75rem;margin:-.6rem 0 1.6rem;padding:0;border:0;background:none;font:inherit;font-size:.85rem;color:var(--muted);cursor:pointer;text-align:left}
 .xp-hint:hover{color:var(--text)}
 /* fine progetto: riquadro bianco con bordo nero che si riempie di nero scorrendo (pieni e vuoti) */
@@ -704,6 +727,13 @@ body:not([data-page=home]) #chint{display:none}
   .xp-frame{height:calc(100svh - 19rem)}
   .xp-endnav{flex-direction:column;gap:1rem;margin-top:.4rem}.xp-endnav .btn,.xp-endnav .btn-o{width:100%}
 }
+/* portatili con schermo basso: l'apertura del progetto sta tutta sopra la barra */
+@media(min-width:761px) and (max-height:800px){
+  .xp-pan{padding:6rem 0 4.8rem}.xp-hint{margin-bottom:.7rem}.xp-back{margin-bottom:1rem}.xp-client{margin-bottom:.5rem}
+  .sub h1.xp-name,.xp-name{font-size:clamp(2.8rem,min(9vw,13.5svh),8rem)}.sub h1.xp-name.long{font-size:clamp(2.2rem,min(6vw,9.5svh),5rem)}
+  .xp-year{margin-top:.6rem;font-size:1.1rem}.xp-lead{margin-top:.8rem;max-width:46ch;font-size:.95rem}
+  .xp-meta{margin-top:1.1rem;gap:.4rem 2.4rem}.xp-meta b{margin-top:.15rem;font-size:.85rem}.xp-links{margin-top:.9rem}
+}
 /* barra in basso: nome, avanzamento, contatore */
 .xp-back{align-self:flex-start;margin-bottom:1.6rem}
 @media(max-width:760px){
@@ -724,6 +754,7 @@ body:not([data-page=home]) #chint{display:none}
 }
 
 /* mobile fixes */
+@media (max-width:900px){:root{--pad:max(5vw,1.25rem)}.row.fw{grid-template-columns:32px 1fr}.fw-c{grid-column:2}.hello{display:none}}
 @media (max-width:760px){
   .viewport,.cs-vp,.arch-vp{height:100svh}
   .copy{left:4vw;right:4vw;width:auto;top:auto;bottom:5.5rem;transform:none;padding:1.1rem 1.2rem;border-radius:20px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border)}
@@ -761,12 +792,12 @@ body:not([data-page=home]) #chint{display:none}
 <body data-page="home" class="pre">
 
 <header>
-  <div class="logo" data-go="home">TOBIA SEU</div>
-  <nav class="nav-pill">
-    <span data-p="home" data-go="home">Home</span>
-    <span data-p="cases" data-go="cases">Cases</span>
-    <span data-p="framework" data-go="framework">Framework</span>
-    <span data-p="about" data-go="about">About</span>
+  <a class="logo" href="#/" data-go="home" aria-label="Tobia Seu, home">TOBIA SEU</a>
+  <nav class="nav-pill" aria-label="Main">
+    <a href="#/" data-p="home" data-go="home">Home</a>
+    <a href="#/cases" data-p="cases" data-go="cases">Cases</a>
+    <a href="#/framework" data-p="framework" data-go="framework">Framework</a>
+    <a href="#/about" data-p="about" data-go="about">About</a>
   </nav>
   <div class="hr">
     <div class="lang-switch" role="group" aria-label="Language"><span class="ts-thumb"></span><button data-l="en" onclick="setLang('en')" aria-label="English">EN</button><button data-l="it" onclick="setLang('it')" aria-label="Italiano">IT</button></div>
@@ -808,23 +839,24 @@ body:not([data-page=home]) #chint{display:none}
       </div>
 
       <div class="hint" id="hint"><span class="hin">Drag to rotate · Scroll to explore<span class="hl"></span></span></div>
+      <div class="hello" id="hello"><h1>Tobia Seu</h1><p>UX/UI, product and systemic designer</p><p>Turin, Italy</p></div>
       <div class="hint" id="closehint">ESC to return to the sphere</div>
 
-      <div class="copy" id="c1"><h1>An <span class="serif">islander</span>.</h1><p class="role">I'm Tobia Seu, <span class="rw" aria-label="UX/UI, product and systemic"><b><i>UX/UI</i><i>Product</i><i>Systemic</i><i aria-hidden="true">UX/UI</i></b></span> designer.</p><p>From <span class="serif">products and exhibitions</span> to interfaces: I turn complex ideas into tangible experiences, with an interdisciplinary and experimental approach.</p><a class="btn" href="#" data-go="about">Know more about me</a></div>
+      <div class="copy" id="c1"><h1>An <span class="serif">islander</span>.</h1><p class="role">I'm Tobia Seu, <span class="rw" aria-label="UX/UI, product and systemic"><b><i>UX/UI</i><i>Product</i><i>Systemic</i><i aria-hidden="true">UX/UI</i></b></span> designer.</p><p>From <span class="serif">products and exhibitions</span> to interfaces: I turn complex ideas into tangible experiences, with an interdisciplinary and experimental approach.</p><div class="c-cta"><a class="btn" href="#/about" data-go="about">Know more about me</a><button class="btn-o" type="button" data-jump="cases">Skip to the cases</button></div></div>
       <div class="copy" id="c2"><div class="big">I give <span class="serif">tangible forms</span><br>to complex systems</div></div>
       <div class="copy" id="c3"><div class="big">From an island,<br><span class="serif">open</span> to the world</div></div>
 
       <!-- finestra video teaser -->
       <div class="vwin" id="vwin">
         <div class="vshow" id="vshow"></div>
-        <video id="vid" src="video/teaser.mp4" muted loop playsinline preload="metadata"></video>
+        <video id="vid" muted loop playsinline preload="none"></video><!-- quando il teaser e' pronto: src="video/teaser.mp4" preload="metadata" -->
         <div class="v-cap" id="vcap">And create something<br>that keeps <span class="serif">people</span> in the center</div>
-        <div class="v-chips" id="vchips"><span class="btn-o w">Research</span><span class="btn-o w">Systems</span><span class="btn-o w">Interfaces</span><span class="btn-o w">3D &amp; Motion</span></div>
+        <div class="v-chips" id="vchips"><span>Research</span><span>Systems</span><span>Interfaces</span><span>3D &amp; Motion</span></div>
       </div>
 
             <!-- selected cases: la finestra video si rimpicciolisce e diventa la card centrale -->
       <div class="works" id="works">
-        <div class="w-head"><p class="kicker">Selected cases</p><h2>Selected <span class="serif">cases</span></h2></div>
+        <div class="w-head"><h2>Selected <span class="serif">cases</span></h2></div>
         <div class="car" id="car"></div>
       </div>
     </div>
@@ -837,7 +869,7 @@ body:not([data-page=home]) #chint{display:none}
         <p class="kicker">Archive</p>
         <h2>Every project,<br><span class="serif">one place.</span></h2>
         <p class="l2" id="al2"></p>
-        <a class="btn" href="#" data-go="cases">See all cases</a>
+        <a class="btn" href="#/cases" data-go="cases">See all cases</a>
         <span class="a-count" id="acount">01 / 08</span>
       </div>
       <div class="stack" id="stack"></div>
@@ -849,11 +881,7 @@ body:not([data-page=home]) #chint{display:none}
     <div class="marquee"><div class="mq" id="mq"></div></div>
     <div class="pre-body">
       <h2>Systemic thinking,<br><span class="serif">tangible</span> results.</h2>
-      <div class="pre-list">
-        <div class="pre-item"><h3>Research</h3><p>Entering the system before designing it: field work, interviews, the people inside the problem.</p></div>
-        <div class="pre-item"><h3>Systems</h3><p>Turning complexity into a shared map of actors, flows and leverage points.</p></div>
-        <div class="pre-item"><h3>Interfaces</h3><p>Giving the map a form that can be used, tested and improved.</p></div>
-      </div>
+      <div class="pre-list" id="prelist"></div>
       <div class="pre-cta"><a class="btn" href="#talk" data-scroll="talk">Let's meet</a><button class="btn-o" data-go="framework">See the framework</button></div>
     </div>
   </section>
@@ -876,7 +904,7 @@ body:not([data-page=home]) #chint{display:none}
       <div class="ab-t">
         <p class="kicker">About</p>
         <h1>Hi, I'm <span class="serif">Tobia.</span></h1>
-        <p class="role">Systemic &amp; UX/UI Designer · Turin</p>
+        <p class="role">UX/UI, product and systemic designer · Turin</p>
         <p class="big">I approach design in an interdisciplinary and experimental way, embracing diverse methods to grow both creatively and professionally.</p>
         <p>I hold a degree in Industrial Product Design and I'm now studying Systemic Design at Politecnico di Torino. I love projects in all their forms, from product development to visual communication: my background includes exhibition, prototyping and interactive design, while my most recent work focused on UX and UI.</p>
         <p>I am ambitious, with strong interpersonal skills, and I often act as a cohesive force within teams.</p>
@@ -887,9 +915,9 @@ body:not([data-page=home]) #chint{display:none}
   </section>
 
   <section class="ab-sec rv" id="ab-exp">
-    <div class="ab-head"><p class="kicker">01 — Experience</p><h2>Experience</h2></div>
+    <div class="ab-head"><p class="kicker">01</p><h2>Experience</h2></div>
     <div class="cv">
-      <div class="cvrow"><div class="y"><span class="yp">2025</span><small>4 months</small></div><div class="who"><span class="lg" title="Iprefab"><svg viewBox="0 0 143 105" aria-hidden="true"><path d="M2 57 42 22v35zM57 3v54h86zM18 68h24v37H18zM57 68h72v37H57z"/></svg></span><div><h3>UX-UI Design Start-up Internship</h3><span class="w">Iprefab OY · Aalto Start-Up Centre, Espoo (Finland)</span></div></div><p>Designed the customer journey to optimize the user experience and developed a Figma prototype for the start-up's new website, working with the front-end and back-end teams and with marketing on visual and communication strategy.</p></div>
+      <div class="cvrow"><div class="y"><span class="yp">2025</span><small>4 months</small></div><div class="who"><span class="lg" title="Iprefab"><svg viewBox="0 0 143 105" aria-hidden="true"><path d="M2 57 42 22v35zM57 3v54h86zM18 68h24v37H18zM57 68h72v37H57z"/></svg></span><div><h3>UX/UI Design Start-up Internship</h3><span class="w">Iprefab OY · Aalto Start-Up Centre, Espoo (Finland)</span></div></div><p>Designed the customer journey to optimize the user experience and developed a Figma prototype for the start-up's new website, working with the front-end and back-end teams and with marketing on visual and communication strategy.</p></div>
       <div class="cvrow"><div class="y"><span class="yp">2024</span><small>2 months</small></div><div class="who"><span class="lg" title="Checchi Design Studio"><i class="lgm" style="--m:url(img/logos/checchi.png)" role="img" aria-label="Checchi Design Studio logo"></i></span><div><h3>Interior Design Internship</h3><span class="w">Checchi Design Studio · Laboratorio Aperto, Ferrara</span></div></div><p>3D modeling with Rhinoceros for commissioned projects, and advanced rendering with Cinema 4D and Corona, working as part of the team.</p></div>
       <div class="cvrow"><div class="y"><span class="yp">2024</span><small>3 months</small></div><div class="who"><span class="lg" title="TEDx"><span class="tedx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 7.664v2.223h2.43v6.449H5.1v-6.45h2.43V7.665zm7.945 0v8.672h7.31v-2.223h-4.638v-1.08h4.637v-2.066h-4.637v-1.08h4.637V7.664zm7.759 0v8.672h3.863c3.024 0 4.433-1.688 4.433-4.349 0-2.185-1.021-4.323-3.912-4.323zm2.672 2.223h.85c1.931 0 2.102 1.518 2.102 2.063 0 .815-.243 2.163-1.907 2.163h-1.045z"/></svg><b>x</b></span></span><div><h3>Graphic Designer (volunteer)</h3><span class="w">TEDx Piazza Santo Stefano Women 2024 · Bologna</span></div></div><p>Part of the design team in the early stages of the event's first edition, developing the visual identity concept and aligning the communication strategy with marketing.</p></div>
       <div class="cvrow"><div class="y"><span class="yp">2017 — Now</span><small>9 years</small></div><div class="who"><span class="lg" title="Videomaking and photography"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="1.5"/><path d="M15.5 10.4 21.5 7v10l-6-3.4z"/></svg></span><div><h3>Videomaker &amp; Photographer</h3><span class="w">Freelance · Sardinia &amp; Northern Italy</span></div></div><p>Weddings, promotional videos for local brands and music videos for emerging artists; social media production for the launch of Chiara Alessi's <em>Lo Stato Delle Cose</em> (2023); cameraman on the 2017 docufilm <em>Fuocosacro</em>.</p></div>
@@ -897,7 +925,7 @@ body:not([data-page=home]) #chint{display:none}
   </section>
 
   <section class="ab-sec rv">
-    <div class="ab-head"><p class="kicker">02 — Education</p><h2>Education</h2></div>
+    <div class="ab-head"><p class="kicker">02</p><h2>Education</h2></div>
     <div class="cv">
       <div class="cvrow"><div class="y"><span class="yp">2025 — Now</span></div><div class="who"><span class="lg" title="Politecnico di Torino"><i class="lgm" style="--m:url(img/logos/polito.png)" role="img" aria-label="Politecnico di Torino logo"></i></span><div><h3>Master's Degree in Systemic Design</h3><span class="w">Politecnico di Torino · Turin</span></div></div><p>Currently working on Innovation Design, Virtual Design, UX/UI and Open Design projects.</p></div>
       <div class="cvrow"><div class="y"><span class="yp">2021 — 2025</span></div><div class="who"><span class="lg" title="Università degli Studi di Ferrara"><i class="lgm" style="--m:url(img/logos/unife.png)" role="img" aria-label="Università degli Studi di Ferrara logo"></i></span><div><h3>Bachelor's Degree in Industrial Product Design</h3><span class="w">Università degli Studi di Ferrara · 110L/110</span></div></div><p>Thesis project: <em>Grain Keeper</em>, a modular urban furniture system for the protection of the quartz beaches of Sinis.</p></div>
@@ -906,16 +934,16 @@ body:not([data-page=home]) #chint{display:none}
   </section>
 
   <section class="ab-sec rv">
-    <div class="ab-head ab-head2"><div><p class="kicker">03 — Tools</p><h2>Tools <span class="serif">&amp; level</span></h2></div>
+    <div class="ab-head ab-head2"><div><p class="kicker">03</p><h2>Tools <span class="serif">&amp; level</span></h2></div>
       <ul class="lvkey" aria-label="Legend"><li><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></span>Advanced</li><li><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i></span>Intermediate</li><li><span class="dots" aria-hidden="true"><i class="f"></i><i></i><i></i></span>Basic</li></ul></div>
     <div class="tools"><div class="tg"><h3>Graphic &amp; layout</h3><ul><li aria-label="Figma: advanced"><span class="ti"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#fff"/><g transform="translate(13.3 8) scale(.42)"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></g></svg></span><span class="nm">Figma</span><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></span></li><li aria-label="Illustrator: advanced"><span class="ti"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="8" fill="#330000" stroke="#FF9A00" stroke-width="2"/><text x="20" y="27" text-anchor="middle" font-family="Archivo,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#FF9A00">Ai</text></svg></span><span class="nm">Illustrator</span><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></span></li><li aria-label="InDesign: advanced"><span class="ti"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="8" fill="#49021F" stroke="#FF3366" stroke-width="2"/><text x="20" y="27" text-anchor="middle" font-family="Archivo,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#FF3366">Id</text></svg></span><span class="nm">InDesign</span><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></span></li><li aria-label="Lightroom: advanced"><span class="ti"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="8" fill="#001E36" stroke="#31A8FF" stroke-width="2"/><text x="20" y="27" text-anchor="middle" font-family="Archivo,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#31A8FF">Lr</text></svg></span><span class="nm">Lightroom</span><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></span></li><li aria-label="Photoshop: intermediate"><span class="ti"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="8" fill="#001E36" stroke="#31A8FF" stroke-width="2"/><text x="20" y="27" text-anchor="middle" font-family="Archivo,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#31A8FF">Ps</text></svg></span><span class="nm">Photoshop</span><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i></span></li><li aria-label="AutoCAD: basic"><span class="ti"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#E51050"/><path d="M0 8a8 8 0 0 1 8-8h11L0 19z" fill="#fff" opacity=".18"/><text x="21" y="29" text-anchor="middle" font-family="Archivo,Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#fff">A</text></svg></span><span class="nm">AutoCAD</span><span class="dots" aria-hidden="true"><i class="f"></i><i></i><i></i></span></li></ul></div><div class="tg"><h3>3D modeling &amp; rendering</h3><ul><li aria-label="Rhinoceros: advanced"><span class="ti"><svg viewBox="-8 -8 40 40" aria-hidden="true"><rect x="-8" y="-8" width="40" height="40" rx="8" fill="#fff"/><path d="M6.823 3.103c-.1 0-.213.006-.34.017-.511.044-1.25.18-1.802.329a6.269 6.269 0 0 0-1.15.42c-.231.112-.33.178-.354.273-.023.094.028.217.16.436s.346.533.535.961c.19.428.356.97.361 1.651.006.68-.149 1.5-.245 1.962-.096.462-.133.568-.227.618-.094.05-.245.044-.525-.021-.281-.065-.69-.187-1.1-.259-.41-.072-.819-.093-1.122-.038-.304.056-.504.189-.645.369-.14.18-.224.406-.282.75A6.957 6.957 0 0 0 0 11.687c.005.317.047.49.136.584.088.094.223.109.492.054s.672-.18 1.224-.215a6.302 6.302 0 0 1 1.94.202c.685.182 1.353.49 1.95.93.598.438 1.127 1.007 1.566 1.593.438.586.787 1.189 1.004 1.541.217.353.304.455.372.42.068-.035.117-.207.145-.417a3.141 3.141 0 0 0-.02-.848 7.467 7.467 0 0 0-.32-1.365 5.617 5.617 0 0 0-.495-1.018c-.146-.247-.241-.408-.245-.51-.004-.103.085-.148.51-.315.424-.167 1.185-.457 1.958-.808.772-.351 1.556-.764 2.042-1.106.486-.341.674-.61.724-.937.05-.326-.039-.71-.16-1.076a6.93 6.93 0 0 0-.529-1.193A13.696 13.696 0 0 0 11.28 5.6a9.187 9.187 0 0 0-1.1-1.236c-.282-.255-.421-.31-.51-.29-.09.02-.131.115-.168.47-.037.356-.07.973-.144 1.559a7.468 7.468 0 0 1-.432 1.773 12.543 12.543 0 0 1-.99 1.982c-.388.64-.803 1.212-1.054 1.462-.25.25-.336.18-.477.064l-.486-.4c-.15-.125-.253-.213-.273-.293-.02-.08.045-.15.27-.448.227-.299.615-.825.96-1.478a7.75 7.75 0 0 0 .796-2.282 10.1 10.1 0 0 0 .095-2.338c-.044-.564-.124-.77-.306-.896-.137-.095-.332-.146-.638-.146zm6.48 7.034h-.012c-.084.01-.192.112-.415.294a6.86 6.86 0 0 1-1.017.7c-.458.257-1.038.507-1.51.734-.47.226-.831.429-1.004.712-.172.283-.155.648.04.85.194.204.566.246.883.259.318.013.58-.002.826.087.246.09.475.285.764.516.288.23.637.498.925.561.289.063.518-.079.766-.202.249-.124.516-.23.888-.225.371.005.847.12 1.318.37.47.248.938.63 1.184.866.247.236.272.327.245.362-.028.036-.108.018-.304-.14-.196-.157-.508-.454-.917-.688-.41-.234-.916-.404-1.4-.391-.482.013-.94.21-1.23.55-.29.34-.412.822-.546 1.164-.133.341-.28.543-.47.617-.19.074-.424.02-.703-.099-.28-.12-.604-.307-.874-.442-.269-.136-.484-.22-.62-.353-.136-.132-.195-.31-.203-.571-.01-.26.032-.6.05-.853.02-.25.018-.413-.038-.56a1.079 1.079 0 0 0-.232-.35c-.07-.07-.099-.075-.113-.058-.014.017-.012.058.01.158.023.1.067.26.05.581-.019.321-.098.803-.16 1.17-.062.366-.107.618-.02.808.087.191.306.322.707.54.4.22.982.527 1.518.855.537.327 1.027.673 1.562 1.089.534.415 1.112.9 1.5 1.238.39.339.588.532.742.59.154.059.264-.018.307-.138.044-.12.023-.285-.014-.429a1.174 1.174 0 0 0-.24-.46 4.92 4.92 0 0 0-.68-.704c-.287-.243-.614-.463-.803-.614-.19-.151-.242-.233-.212-.259.03-.026.14.004.302.108.162.103.375.28.612.459.237.178.499.356.733.584.235.228.443.506.583.706.14.201.214.324.294.372.08.049.165.022.277-.05a3.03 3.03 0 0 0 .426-.355c.178-.169.398-.393.551-.633.154-.24.242-.496.299-.772.056-.276.08-.572.247-.862.167-.29.476-.574.994-1.025.518-.451 1.244-1.07 1.891-1.664.648-.595 1.216-1.165 1.696-1.802.479-.638.87-1.342 1.067-1.743.199-.4.205-.498.14-.526-.063-.027-.198.015-.61.313-.414.297-1.106.849-1.886 1.43-.781.58-1.65 1.19-2.336 1.569-.686.378-1.19.524-1.55.562-.361.037-.58-.034-.724-.11-.143-.077-.21-.158-.224-.241-.013-.084.03-.17.135-.275.106-.106.277-.232.447-.392.17-.16.338-.354.468-.556.13-.202.22-.411.261-.592.042-.181.034-.333-.04-.376-.074-.043-.215.023-.376.11-.162.086-.343.192-.593.3a2.683 2.683 0 0 1-.92.235 1.626 1.626 0 0 1-1.088-.313c-.343-.26-.635-.71-.866-1.147-.23-.438-.398-.865-.512-1.12-.108-.242-.168-.33-.246-.33zm-2.215 4.075a.422.422 0 0 0-.294.115c-.094.086-.145.2-.034.338.112.137.385.297.636.469.252.172.481.357.666.42.184.064.323.006.402-.096.08-.102.1-.247-.003-.404-.103-.157-.327-.325-.564-.481-.238-.157-.488-.302-.681-.346a.574.574 0 0 0-.128-.015zm.252.208c.025 0 .053.003.083.01.118.026.272.115.418.211.145.096.283.2.333.289.05.089.014.163-.048.216a.255.255 0 0 1-.247.053c-.1-.031-.216-.126-.36-.219-.145-.093-.319-.184-.387-.268-.068-.084-.031-.162.029-.218a.26.26 0 0 1 .18-.074zm4.778 3.728c.211-.008.42.06.602.24.183.178.34.467.383.732.042.265-.03.505-.125.692a1.58 1.58 0 0 1-.289.397c-.074.074-.109.095-.14.095h-.003c-.033-.001-.062-.023-.208-.171a7.39 7.39 0 0 1-.573-.642c-.165-.22-.232-.383-.263-.568-.032-.185-.027-.39.082-.536.109-.146.323-.23.534-.239zm.093 1.111a.258.258 0 0 0-.153.046c-.058.041-.105.113-.093.185.012.073.085.146.174.255.089.11.195.255.264.335.068.08.1.093.127.091.029-.002.054-.018.086-.048a.349.349 0 0 0 .094-.157.518.518 0 0 0 .002-.316.668.668 0 0 0-.218-.282.476.476 0 0 0-.283-.109z" fill="#801010"/></svg></span><span class="nm">Rhinoceros</span><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></span></li><li aria-label="Blender: advanced"><span class="ti"><svg viewBox="-8 -8 40 40" aria-hidden="true"><rect x="-8" y="-8" width="40" height="40" rx="8" fill="#fff"/><path d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626" fill="#E87D0D"/></svg></span><span class="nm">Blender</span><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></span></li><li aria-label="Fusion 360: advanced"><span class="ti"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#F26B21"/><path d="M0 8a8 8 0 0 1 8-8h11L0 19z" fill="#fff" opacity=".18"/><text x="21" y="29" text-anchor="middle" font-family="Archivo,Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#fff">F</text></svg></span><span class="nm">Fusion 360</span><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></span></li><li aria-label="Cinema 4D: intermediate"><span class="ti"><svg viewBox="-8 -8 40 40" aria-hidden="true"><rect x="-8" y="-8" width="40" height="40" rx="8" fill="#fff"/><path d="M12.052 0C5.394-.007-.003 5.412 0 11.976.003 18.654 5.475 23.981 11.978 24c6.535.02 12.057-5.306 12.022-11.998-.009-1.665-.53-5.371-1.84-5.276-1.98.145-2.159 4.12-2.377 5.407-.417 2.46-1.346 5.08-2.953 6.99-1.88 2.359-4.697 3.634-7.662 3.158-3.55-.564-5.893-3.278-6.68-5.201-.753-1.723-1.035-4.162-.07-6.324 1.16-2.766 3.734-4.632 6.28-5.584 2.006-.827 4.103-1.151 5.357-1.375 2.516-.5 2.855-1.463 2.814-2.149-.015-.252-.256-.724-.785-.943C15.03.269 13.268.001 12.052 0zm5.098 1.342c.139.398.088.85-.148 1.256-.325.56-.972 1.05-1.897 1.29-1.636.428-2.976.554-4.34.96-1.312.39-3.397 1.018-5.316 2.552-.268.842-.341 1.892-.369 2.662.15 5.014 4.557 8.884 9.17 8.682.853-.037 1.921-.261 2.912-.68a13.56 13.56 0 0 0 1.387-2.683l.002-.002v-.002c.424-1.03.606-1.836.8-2.793.32-1.565.202-2.88 1.012-4.758.251-.582.71-1.113 1.258-1.346.25-.105.522-.133.79-.072-.89-2.471-3.115-4.326-5.26-5.066z" fill="#011A6A"/></svg></span><span class="nm">Cinema 4D</span><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i></span></li><li aria-label="Ultimaker Cura: intermediate"><span class="ti"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#fff"/><g fill="none" stroke="#196EF0" stroke-width="2.4" stroke-linejoin="round"><path d="M9 9h22v22H9zM9 15h22M16 15v5h8v-5M20 20v4M14 27h12"/></g></svg></span><span class="nm">Ultimaker Cura</span><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i></span></li></ul></div><div class="tg"><h3>Video editing</h3><ul><li aria-label="DaVinci Resolve: advanced"><span class="ti"><svg viewBox="-8 -8 40 40" aria-hidden="true"><rect x="-8" y="-8" width="40" height="40" rx="8" fill="#fff"/><path d="M17.621 0 5.977.004c-1.37 0-2.756.345-3.762 1.11a4.925 4.925 0 0 0-1.61 2.003C.233 3.93 0 5.02 0 5.951l.012 12.2c.002 1.604.479 3.057 1.461 4.112.984 1.056 2.462 1.683 4.331 1.691L16.856 24c1.26.005 3.095-.036 4.303-.714 1.075-.605 2.025-1.556 2.497-2.984.278-.84.345-2.084.344-3.147l-.021-11.13c-.002-.888-.15-2.023-.547-2.934-.425-.976-1.181-1.815-2.322-2.425C20.353.26 19.123 0 17.622 0zm0 .93c1.378 0 2.538.295 3.04.565.977.523 1.544 1.166 1.889 1.96.315.721.47 1.793.473 2.572l.018 11.13c.002 1.013-.097 2.257-.298 2.86-.396 1.202-1.146 1.946-2.063 2.462-.814.457-2.612.593-3.82.588l-11.05-.044c-1.657-.007-2.832-.534-3.626-1.386-.792-.851-1.212-2.06-1.212-3.485L.999 5.95c0-.829.196-1.827.474-2.437.345-.757.75-1.207 1.365-1.674C3.585 1.27 4.868.97 6.08.97zm-5.66 3.423c-1.976.089-3.204 1.658-3.214 3.29.019 1.443 1.635 3.481 2.884 4.53.12.099.154.109.33.18.062.025.198-.047.327-.135.36-.245.993-.947 1.648-1.738a7.67 7.67 0 0 0 1.031-1.683c.409-.89.261-1.599.235-1.888a3.983 3.983 0 0 0-.99-1.692 3.36 3.36 0 0 0-2.251-.864zm4.172 7.922a10.185 10.185 0 0 0-3.244.61c-.15.058-.26.1-.374.17-.057.036-.11.135-.105.292.017.433.29 1.278.624 2.27.384 1.135 1.066 2.27 1.844 2.74a3.23 3.23 0 0 0 2.53.342c.832-.243 1.595-.868 1.962-1.546.986-1.818.19-3.548-1.121-4.417-.447-.296-1.133-.445-1.89-.46-.074 0-.15-.002-.226-.001zm-8.432.038a6.201 6.201 0 0 0-.752.047c-.596.078-.932.273-1.29.51a3.177 3.177 0 0 0-1.365 1.979c-.075.552-.086 1.053.033 1.507.433 1.389 1.326 2.222 2.847 2.452.636.028 1.37-.063 1.99-.45 1.269-.782 2.08-3.17 2.412-4.742.053-.176.035-.357-.013-.42-.005-.067-.044-.113-.19-.183-.398-.192-1.32-.417-2.375-.6a7.68 7.68 0 0 0-1.297-.1z" fill="#233A51"/></svg></span><span class="nm">DaVinci Resolve</span><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></span></li><li aria-label="Premiere Pro: advanced"><span class="ti"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="8" fill="#00005B" stroke="#9999FF" stroke-width="2"/><text x="20" y="27" text-anchor="middle" font-family="Archivo,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#9999FF">Pr</text></svg></span><span class="nm">Premiere Pro</span><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></span></li><li aria-label="After Effects: intermediate"><span class="ti"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="8" fill="#00005B" stroke="#9999FF" stroke-width="2"/><text x="20" y="27" text-anchor="middle" font-family="Archivo,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#9999FF">Ae</text></svg></span><span class="nm">After Effects</span><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i></span></li></ul></div><div class="tg"><h3>AI tools</h3><ul><li aria-label="Gemini: advanced"><span class="ti"><svg viewBox="-8 -8 40 40" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1C7DFF"/><stop offset=".55" stop-color="#9168C0"/><stop offset="1" stop-color="#E2617D"/></linearGradient></defs><rect x="-8" y="-8" width="40" height="40" rx="8" fill="#fff"/><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="url(#gg)"/></svg></span><span class="nm">Gemini</span><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></span></li><li aria-label="Claude: intermediate"><span class="ti"><svg viewBox="-8 -8 40 40" aria-hidden="true"><rect x="-8" y="-8" width="40" height="40" rx="8" fill="#fff"/><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" fill="#D97757"/></svg></span><span class="nm">Claude</span><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i></span></li><li aria-label="ChatGPT: intermediate"><span class="ti"><svg viewBox="-8 -8 40 40" aria-hidden="true"><rect x="-8" y="-8" width="40" height="40" rx="8" fill="#fff"/><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" fill="#000"/></svg></span><span class="nm">ChatGPT</span><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i></span></li></ul></div></div>
   </section>
 
   <section class="ab-sec rv">
-    <div class="ab-head"><p class="kicker">04 — Skills</p><h2>Skills <span class="serif">&amp; languages</span></h2></div>
+    <div class="ab-head"><p class="kicker">04</p><h2>Skills <span class="serif">&amp; languages</span></h2></div>
     <div class="sk">
-      <div><h3>Soft skills</h3><ul><li>Systemic Design</li><li>Design Thinking</li><li>User-Centered Design</li><li>Multidisciplinary Research</li><li>Project Management</li></ul></div>
-      <div><h3>Hard skills</h3><ul><li>UX/UI Wireframing &amp; Prototyping</li><li>3D Modeling &amp; Rendering</li><li>Product Prototyping</li><li>Videomaking &amp; Photography</li><li>Visual Identity &amp; Storytelling</li></ul></div>
+      <div><h3>Method</h3><ul><li>Systemic Design</li><li>Design Thinking</li><li>User-Centered Design</li><li>Multidisciplinary Research</li><li>Project Management</li></ul></div>
+      <div><h3>Craft</h3><ul><li>UX/UI Wireframing &amp; Prototyping</li><li>3D Modeling &amp; Rendering</li><li>Product Prototyping</li><li>Videomaking &amp; Photography</li><li>Visual Identity &amp; Storytelling</li></ul></div>
       <div><h3>Languages</h3><div class="lang"><b>Italian</b><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><small>Mother tongue</small></div><div class="lang"><b>English</b><span class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span><small>IELTS 6.5 (2025) · CEFR B2/C1</small></div>
         <h3 class="mt">Publication</h3><p class="pub"><b>Design Anthropology journal article</b><small>2024 · with Prof. G. Scandurra and colleagues, on Valle della Luna (Sardinia)</small></p></div>
     </div>
@@ -937,16 +965,18 @@ body:not([data-page=home]) #chint{display:none}
   <h1>The <span class="serif">framework</span></h1>
   <p class="lead">A systemic method to turn complex structures into tangible, people-centred interfaces.</p>
   <div id="steps"></div>
+  <div class="pre-cta fw-cta"><a class="btn" href="#/cases" data-go="cases">See all cases</a><a class="btn-o" href="#talk" data-scroll="talk">Let's meet</a></div>
 </main>
 
 <footer id="meet">
-  <div class="logo flogo" data-go="home">TOBIA SEU</div>
+  <a class="logo flogo" href="#/" data-go="home">TOBIA SEU</a>
   <div class="cols">
-    <div><h4>Navigate</h4><span class="l" data-go="home">Home</span><span class="l" data-go="cases">Cases</span><span class="l" data-go="framework">Framework</span><span class="l" data-go="about">About</span></div>
-    <div><h4>Elsewhere</h4><a href="#">LinkedIn</a><a href="#">Instagram</a><a href="#">Behance</a></div>
-    <div><h4>Based in</h4><span>Turin, Italy</span><span id="clock" style="font-family:ui-monospace,monospace"></span></div>
+    <div><h4>Navigate</h4><a href="#/" data-go="home">Home</a><a href="#/cases" data-go="cases">Cases</a><a href="#/framework" data-go="framework">Framework</a><a href="#/about" data-go="about">About</a></div>
+    <!-- LinkedIn, Instagram, Behance: aggiungere qui i link quando Tobia manda gli indirizzi -->
+    <div><h4>Contact</h4><a href="mailto:info@tobiaseu.com">info@tobiaseu.com</a><a href="cv/tobia-seu-cv.pdf" download>Download CV</a></div>
+    <div><h4>Based in</h4><span>Turin, Italy</span><span id="clock"></span></div>
   </div>
-  <div class="fb"><span>© 2026 Tobia Seu — Systemic Design Portfolio</span><button onclick="scrollTo({top:0,behavior:'smooth'})">↑</button></div>
+  <div class="fb"><span>© 2026 Tobia Seu — Systemic Design Portfolio</span><button aria-label="Back to top" onclick="scrollTo({top:0,behavior:RM?'auto':'smooth'})">↑</button></div>
 </footer>
 
 
@@ -1056,9 +1086,9 @@ const PH_COL=['#3a3a3c','#4a4a4d','#2c2c2e','#5a5a5e','#424245'];   // progetti 
 const PH_SEC=[['Summary','Summary placeholder','Placeholder text: a short summary of the project, who it is for and what it achieved.'],['Problem','The problem','Placeholder text: the starting context and the difficulty to solve.'],['Research','The research','Placeholder text: methods used and the evidence that guided the choices.'],['Output','The output','Placeholder text: materials produced along the way.'],['Solution','The solution','Placeholder text: the final proposal and how it answers the problem.']];
 /* progetti con foto e video ospitati fuori (YouTube, Framer): chiavi in EXT, proporzioni in DIM */
 const YT=id=>'https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg',FR=id=>'https://framerusercontent.com/images/'+id+'.png';
-const EXT={}   // foto ospitate fuori, se servono;
+const EXT={'ca-yt':'img/web/ca-int.webp'};   // foto con un percorso diverso dal nome
 projects.push(
-{slug:'ca',client:'Eigengrau, university magazine',hide:['ca-v','ca-int'],loop:['ca-cover','ca-eg','ca-1'],title:'Eigengrau x Chiara Alessi',cat:'Design magazine and book trailer',tag:'Editorial Design',year:'2023',kind:'Editorial project',team:'Editorial team',dur:'3 months',role:'Editorial research, interview, video production',
+{slug:'ca',client:'Eigengrau, university magazine',hide:['ca-v','ca-int','ca-yt'],loop:['ca-cover','ca-eg','ca-1'],title:'Eigengrau x Chiara Alessi',cat:'Design magazine and book trailer',tag:'Editorial Design',year:'2023',kind:'Editorial project',team:'Editorial team',dur:'3 months',role:'Editorial research, interview, video production',
  links:[['Watch on YouTube ↗','https://www.youtube.com/watch?v=BZM064G_pp0']],
  short:'A university design magazine and the interview that became the social trailer of Chiara Alessi\'s book Lo Stato delle Cose.',
  long:'Eigengrau is a design magazine born at university with Prof. Dario Scodeller. An interview with design critic Chiara Alessi turned into a collaboration: the presentation video of her book Lo Stato delle Cose for social media.',
@@ -1099,7 +1129,7 @@ projects.push(
   ['Session','Rehearsing tomorrow','Inside O·nea the voice guide starts a training session. The employee focuses on a luminous sphere while the conflicts of the coming day are rehearsed in advance, so that when they happen nothing is felt anymore.',[['mp4:img/web/v/on-v-site.mp4']]],
   ['Critique','Comfort as control','Behind the calm corporate tone, O·nea applies cognitive desensitization: it pre-exposes employees to future stressors until they stop reacting. Testimonials from fictional CEOs and a world map ranking companies by stability make the question tangible: how much would we sign away for a predictable future?',[['ok-1','']]],
   ['Website','A website you enter','The website is the exhibit. A personal greeting, a binding agreement and a snap gesture that turns the door of O·nea towards you make the visitor a participant of the story. The book collects the whole world of Orakle, from the moodboard to the 3D printed models.',[['ok-2','']]]]});
-const DIM={"au-yt":1.778,"h-pad":1.6,"h-padv":0.8,"h-pad2":1.6,"f-s1":0.438,"f-s2":0.438,"f-s3":0.438,"f-s4":0.438,"f-s5":0.438,"f-s6":0.438,"i-w1":0.524,"i-w2":1.6,"i-w3":0.575,"co-m1":0.714,"co-m2":0.714,"co-m3":0.714,"co-rec":2.0,"co-plate":1.0,"ca-v":0.8,"fs-dusk":1.778,"h-f1":1.778,"h-f2":1.778,"h-f3":1.778,"h-f4":1.778,"h-f5":1.778,"h-f6":1.778,"co-cover":2.0,"co-plans-png":1.224,"co-train":2.0,"co-5":1.0,"co-1":1.0,"co-2":1.333,"co-3":1.346,"co-4":1.414,"au-cover":1.778,"au-1":1.9,"au-2":1.9,"au-3":1.9,"ca-cover":1.5,"ca-eye":0.663,"ca-eg":0.707,"ca-int":1.778,"ca-1":1.778,"ca-2":1.778,"ca-3":1.778,"fs-cover":1.778,"fs-1":1.778,"fs-2":1.778,"fs-3":1.778,"fs-4":1.778,"fs-5":1.778,"on-cover":2.202,"on-1":2.292,"on-2":2.448,"on-3":2.124,"on-4":2.141,"on-5":1.566,"b-1":0.665,"b-board":0.704,"b-2":0.615,"b-3":0.751,"b-4":0.759,"b-5":0.616,"b-6":0.616,"b-cover":1.775,"f-2":1.6,"f-cover":1.6,"f-p1":0.75,"f-p2":0.75,"f-p3":0.75,"g-1":1.775,"g-2":0.993,"g-3":1.0,"g-4":0.656,"g-5":0.886,"g-6":2.917,"g-7":0.73,"g-cover":1.5,"h-2":1.6,"h-cover":1.6,"h-p1":0.75,"h-p2":0.75,"h-p3":0.75,"i-2":1.6,"i-cover":1.6,"i-p1":0.75,"i-p2":0.75,"i-p3":0.75,"q-1":1.083,"q-2":0.709,"q-3":2.128,"q-4":2.29,"q-5":1.0,"q-6":1.542,"q-7":0.616,"q-8":1.741,"q-cover":1.775,"q-m1":1.5,"q-m2":1.5,"w-1":0.745,"w-2":1.673,"w-3":0.763,"w-4":1.158,"w-5":1.396,"w-6":1.641,"w-cover":1.5,"z-1":0.754,"z-2":0.752,"z-3":0.885,"z-4":0.752,"z-cover":1.777,"z-5":0.8,"ok-1":1.499,"ok-2":1.499,"ok-3":1.499,"g-beach":1.5,"g-sand":1.5,"g-air":0.75,"g-old":0.788,"i-w4":0.554,"i-w5":0.631,"i-w6":0.928,"on-s1":1.778,"on-s2":1.778,"on-s3":1.778,"on-s4":1.778,"on-s5":1.778,"on-s6":1.778,"h-pad-png":1.31,"h-padv-png":0.665,"h-watch":0.817,"f-ux":1.5};   // proporzioni vere delle foto (larghezza/altezza): le foto non vengono tagliate
+const DIM={"au-yt":1.778,"ca-yt":1.778,"h-pad":1.6,"h-padv":0.8,"h-pad2":1.6,"f-s1":0.438,"f-s2":0.438,"f-s3":0.438,"f-s4":0.438,"f-s5":0.438,"f-s6":0.438,"i-w1":0.524,"i-w2":1.6,"i-w3":0.575,"co-m1":0.714,"co-m2":0.714,"co-m3":0.714,"co-rec":2.0,"co-plate":1.0,"ca-v":0.8,"fs-dusk":1.778,"h-f1":1.778,"h-f2":1.778,"h-f3":1.778,"h-f4":1.778,"h-f5":1.778,"h-f6":1.778,"co-cover":2.0,"co-plans-png":1.224,"co-train":2.0,"co-5":1.0,"co-1":1.0,"co-2":1.333,"co-3":1.346,"co-4":1.414,"au-cover":1.778,"au-1":1.9,"au-2":1.9,"au-3":1.9,"ca-cover":1.5,"ca-eye":0.663,"ca-eg":0.707,"ca-int":1.778,"ca-1":1.778,"ca-2":1.778,"ca-3":1.778,"fs-cover":1.778,"fs-1":1.778,"fs-2":1.778,"fs-3":1.778,"fs-4":1.778,"fs-5":1.778,"on-cover":2.202,"on-1":2.292,"on-2":2.448,"on-3":2.124,"on-4":2.141,"on-5":1.566,"b-1":0.665,"b-board":0.704,"b-2":0.615,"b-3":0.751,"b-4":0.759,"b-5":0.616,"b-6":0.616,"b-cover":1.775,"f-2":1.6,"f-cover":1.6,"f-p1":0.75,"f-p2":0.75,"f-p3":0.75,"g-1":1.775,"g-2":0.993,"g-3":1.0,"g-4":0.656,"g-5":0.886,"g-6":2.917,"g-7":0.73,"g-cover":1.5,"h-2":1.6,"h-cover":1.6,"h-p1":0.75,"h-p2":0.75,"h-p3":0.75,"i-2":1.6,"i-cover":1.6,"i-p1":0.75,"i-p2":0.75,"i-p3":0.75,"q-1":1.083,"q-2":0.709,"q-3":2.128,"q-4":2.29,"q-5":1.0,"q-6":1.542,"q-7":0.616,"q-8":1.741,"q-cover":1.775,"q-m1":1.5,"q-m2":1.5,"w-1":0.745,"w-2":1.673,"w-3":0.763,"w-4":1.158,"w-5":1.396,"w-6":1.641,"w-cover":1.5,"z-1":0.754,"z-2":0.752,"z-3":0.885,"z-4":0.752,"z-cover":1.777,"z-5":0.8,"ok-1":1.499,"ok-2":1.499,"ok-3":1.499,"g-beach":1.5,"g-sand":1.5,"g-air":0.75,"g-old":0.788,"i-w4":0.554,"i-w5":0.631,"i-w6":0.928,"on-s1":1.778,"on-s2":1.778,"on-s3":1.778,"on-s4":1.778,"on-s5":1.778,"on-s6":1.778,"h-pad-png":1.31,"h-padv-png":0.665,"h-watch":0.817,"f-ux":1.5};   // proporzioni vere delle foto (larghezza/altezza): le foto non vengono tagliate
 const WEBS=k=>EXT[k]||PHOTO_DIR+'web/s/'+k+'.webp';   // foto del loop nella sfera (1100px)
 const WEB=k=>EXT[k]||PHOTO_DIR+'web/'+k+'.webp';   // copertine ridimensionate (1600px, WebP) per sfera, carosello e griglie
 /* ordine (Tobia, 26/10): dal piu' recente al piu' vecchio */
@@ -1109,8 +1139,8 @@ projects.forEach((p,i)=>{p.i=i;if(p.ph)return;p.local=WEB(p.slug+'-cover');
   const all=Object.keys(DIM).filter(k=>k.startsWith(p.slug+'-')&&!(p.hide||[]).includes(k));   // il loop usa tutte le foto del progetto, prima quelle scelte
   p.loop=[...new Set([...(p.loop||[]),...all])]});
 /* anteprime dei Selected cases (Tobia, 31/10): ogni progetto alterna tipi diversi di immagine (foto, render, interfaccia, modello) */
-const PREV={'Iprefab':['i-cover','i-p1','i-w2','i-2','i-p3'],'Orakle':['on-cover','on-s2','on-3','on-s5','on-2'],'Hive':['h-cover','h-f1','h-p2','h-f4','h-watch'],
-  'Grain Keeper':['g-cover','g-3','g-1','g-4','g-air'],'Quadernazione':['q-cover','q-m1','q-2','q-8','q-m2']};
+const PREV={'Iprefab':['i-cover','i-s1','i-s2'],'Orakle':['on-cover','on-s2','on-3','on-s5','on-2'],'Hive':['h-cover','h-f1','h-f3','h-f4','h-f6'],
+  'Grain Keeper':['g-cover','g-3','g-1','g-sand','g-6'],'Quadernazione':['q-cover','q-m1','q-3','q-8','q-m2']};
 projects.forEach(p=>{if(PREV[p.title])p.loop=PREV[p.title]});
 const me={local:WEB('tobia'),pos:'50% 22%',client:'Tobia Seu · Turin',title:'me.',cat:'Systemic & UX/UI Designer',me:true};
 const TAGS=['Product Design','Textile & Fashion','Exhibition Design','System Design','Videomaking','Speculative Design','Innovation Design','Editorial Design'];
@@ -1119,7 +1149,13 @@ const items=[me,...projects];            // la card 0 della sfera e' la tua foto
 const N=items.length;
 const featured=['Iprefab','Orakle','Hive','Grain Keeper','Quadernazione'].map(t=>projects.find(p=>p.title===t));   // Selected cases
 const archList=projects.filter(p=>!featured.includes(p));   // l'archivio contiene gli altri progetti
-const steps=[["Observe","Entering the system before designing it: field research, interviews and data."],["Map","Turning complexity into a shared map of actors, flows and tensions."],["Prototype","Giving the map a tangible form with testable products and interfaces."],["Evolve","Measuring what changes and letting the system keep growing."]];
+/* metodo: [passo, descrizione, progetto in cui si vede, cosa e' successo li', foto] */
+const steps=[
+ ["Observe","Entering the system before designing it: field research, interviews and data.","Hive","Interviews with growers, contractors and technicians around Cuneo, and six autonomous driving systems compared.","h-f1"],
+ ["Map","Turning complexity into a shared map of actors, flows and tensions.","Coral","City, associations, companies and women of the neighbourhood in one loop: reach, train, work.","co-rec"],
+ ["Prototype","Giving the map a tangible form with testable products and interfaces.","Zeitknot","Six chess pieces, 3D printed, finished by hand and presented at the museum they came from.","z-cover"],
+ ["Evolve","Measuring what changes and letting the system keep growing.","Grain Keeper","Modular showers and benches that adapt to each beach, with volunteers returning the sand.","g-3"]];
+const slugOf=p=>p.title.toLowerCase().replace(/[^a-z0-9]+/g,'-');   // indirizzo del progetto: tobiaseu.com/#/grain-keeper
 const bg=p=>p.ph?`background-color:${p.col}`:`background-image:url('${p.local}');background-position:${p.pos||'center'}`;
 
 /* ===== tema ===== */
@@ -1130,13 +1166,14 @@ try{if(localStorage.getItem('theme')==='dark')setTheme('dark')}catch(e){}
 const CTYPE={'Coral':'Innovation project','Orakle':'Speculative project'};const ctype=p=>CTYPE[p.title]||p.kind||'';   // etichetta in basso a sinistra sulle card
 const yr=p=>p.year&&p.year!=='—'?p.year:'';   // anno di produzione, sempre sotto il titolo
 const gridHTML=list=>list.map(p=>`<article class="case"><div class="ph" style="${bg(p)}"></div><div class="m"><small>${p.cat}</small><h3>${p.title}</h3><p>${yr(p)}</p></div></article>`).join('');
-$('steps').innerHTML=steps.map((s,i)=>`<div class="row"><span class="n">${pad(i+1)}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+$('steps').innerHTML=steps.map((s,i)=>{const p=projects.find(x=>x.title===s[2]);return `<div class="row fw"><span class="n">${pad(i+1)}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div><a class="fw-c" href="#/${slugOf(p)}" data-proj="${p.i}" aria-label="Open ${p.title}"><span class="fw-ph" style="background-image:url('${WEBS(s[4])}')"></span><span class="fw-t"><small>Seen in</small><b>${p.title} ↗</b><span>${s[3]}</span></span></a></div>`}).join('');
+$('prelist').innerHTML=steps.map(s=>`<div class="pre-item"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 const mqWords=['Product design','Exhibition design','Textile design','System design','Prototyping','UX/UI'];
 const mqOne=mqWords.map(w=>`<span>${w}</span><span class="s">✦</span>`).join('');
 $('mq').innerHTML=mqOne+mqOne;
 /* About: "Scroll to see more" porta alla sezione successiva */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-next]');if(!b)return;const n=b.closest('section').nextElementSibling;if(n)scrollTo({top:n.getBoundingClientRect().top+scrollY-40,behavior:RM?'auto':'smooth'})});
-const clk=()=>$('clock').textContent=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'})+' CET';
+const clk=()=>$('clock').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome',timeZoneName:'short'});
 clk();setInterval(clk,30000);
 
 /* =====================================================================
@@ -1364,10 +1401,10 @@ function lvTick(now){
   });
   LV.raf=LV.act.size?requestAnimationFrame(lvTick):0;
 }
-const listHTML=l=>l.length?l.map((p,j)=>`<div class="lrow" data-i="${p.i}" tabindex="0" role="link" aria-label="Open ${p.title}"><span class="n">${yr(p)||pad(j+1)}</span><h3>${p.title}</h3><span class="lv" aria-hidden="true">${lvImgs(p)}<i class="lv-q"></i><i class="lv-l"></i></span><span class="c">${p.client} · ${p.cat}</span><span class="a">↗</span></div>`).join(''):'<p class="empty">Nessun progetto in questa categoria.</p>';
+const listHTML=l=>l.length?l.map((p,j)=>`<div class="lrow" data-i="${p.i}" tabindex="0" role="link" aria-label="Open ${p.title}"><span class="n">${yr(p)||pad(j+1)}</span><h3>${p.title}</h3><span class="lv" aria-hidden="true">${lvImgs(p)}<i class="lv-q"></i><i class="lv-l"></i></span><span class="c">${p.client} · ${p.cat}</span><span class="a">↗</span></div>`).join(''):'<p class="empty">No projects in this category.</p>';
 function sync(){document.querySelectorAll('[data-f]').forEach(b=>{b.classList.toggle('on',b.dataset.f===FILT);b.setAttribute('aria-pressed',b.dataset.f===FILT)});document.querySelectorAll('.fcur').forEach(c=>{c.hidden=FILT==='all';c.textContent=FILT==='all'?'':FILT});document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===VIEW));document.body.dataset.view=VIEW}
 const kk=()=>clamp(innerHeight*.62/440,.5,1);
-function slideDims(){const W=document.documentElement.clientWidth,h=Math.min(innerHeight*.6,W*.64/1.5,720),w=h*1.5;return{w,h}}
+function slideDims(){const W=document.documentElement.clientWidth,h=Math.min(innerHeight*.57,W*.64/1.5,720),w=h*1.5;return{w,h}}
 /* carosello: 5 progetti in loop (duplicati a 10), si muove da solo ogni 2.5s e si puo' trascinare */
 const K=featured.length,TT=K*2,car=$('car');
 const lpHTML=p=>p.loop?p.loop.map((k,j)=>`<i class="pl${j?'':' on'}" data-src="${WEBS(k)}"${j?'':` style="background-image:url('${p.local}')"`}></i>`).join(''):'';
@@ -1389,7 +1426,7 @@ function layout(){
   const k=kk(),W=document.documentElement.clientWidth;document.documentElement.style.setProperty('--k',k);
   const d=slideDims();document.documentElement.style.setProperty('--sw',d.w+'px');document.documentElement.style.setProperty('--sh',d.h+'px');
   step=d.w+Math.max(28,W*.02);
-  const cw=W*.88,cols=cw>=1000?5:cw>=760?4:cw>=520?3:2,gap=24,cell=(cw-(cols-1)*gap)/cols;   // 4-5 card per riga
+  const gc=$('cases'),cs_=getComputedStyle(gc),cw=(gc.clientWidth||W)-parseFloat(cs_.paddingLeft)-parseFloat(cs_.paddingRight),cols=cw>=1000?4:cw>=700?3:2,gap=24,cell=Math.floor((cw-(cols-1)*gap)/cols*10)/10;   // 4 card per riga: 12 progetti = tre righe piene
   document.querySelectorAll('.pgrid').forEach(g=>{g.style.setProperty('--pk',cell/660);g.style.gridTemplateColumns=`repeat(${cols},${cell}px)`});
 }
 function carDown(e){cdrag=true;cx0=e.clientX;cp0=cpos;cvel=0;clx=e.clientX;clt=performance.now();cmoved=0;cur.classList.add('down');snapTo=cpos}
@@ -1405,11 +1442,13 @@ function carUp(){
   snapTo=Math.round(cp0)+n;
 }
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>lastAct=performance.now()));
-setInterval(()=>{if(!RM&&document.body.dataset.page==='home'&&S.wo>.9&&!cdrag&&performance.now()-lastAct>1200)snapTo=Math.round(cpos)+1},3500);
+let carHov=false;car.addEventListener('pointerenter',()=>carHov=true);car.addEventListener('pointerleave',()=>carHov=false);   // chi sta guardando una card non se la vede scappare
+addEventListener('keydown',e=>{if(document.body.dataset.page!=='home'||focused||S.wo<.9||scrollY>stepY('cases')+innerHeight*.6||!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();snapTo=Math.round(snapTo)+(e.key==='ArrowRight'?1:-1)});
+setInterval(()=>{if(!RM&&!carHov&&document.body.dataset.page==='home'&&S.wo>.9&&!cdrag&&performance.now()-lastAct>1200)snapTo=Math.round(cpos)+1},3500);
 /* la slide al centro alterna le sue anteprime (foto, render, interfacce) mentre e' ferma */
 setInterval(()=>{if(RM||document.hidden||document.body.dataset.page!=='home'||S.wo<.9||cdrag||Math.abs(snapTo-cpos)>.05)return;const j=((Math.round(cpos)%TT)+TT)%TT;loopShow(slides[j])},1500);
 /* archivio in home: card una dietro l'altra, senza filtri */
-$('stack').innerHTML=archList.slice(0,AN).map((p,i)=>`<div class="acard"><div class="ph" style="${bg(p)}"></div><span class="an">${yr(p)}</span><div class="am"><small>${p.cat}</small><b>${p.title}</b></div></div>`).join('');
+$('stack').innerHTML=archList.slice(0,AN).map((p,i)=>`<div class="acard" data-i="${p.i}"><div class="ph" style="${bg(p)}"></div><span class="an">${yr(p)}</span><div class="am"><small>${p.cat}</small><b>${p.title}</b></div></div>`).join('');
 const acards=[...$('stack').children];
 function render2(){
   const p=S2.t*(AN-1);
@@ -1418,7 +1457,7 @@ function render2(){
     if(rel<0){y=rel*520;z=0;sc=1+(-rel)*.04;op=Math.max(0,1+rel*1.4);rt=rel*5}
     else{y=-rel*(LITE?12:28);z=-rel*90;sc=1-rel*.05;op=Math.max(0,1-rel*.22);rt=0}
     c.style.transform=`translate3d(0,${y.toFixed(1)}px,${z.toFixed(1)}px) rotate(${rt.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-    c.style.opacity=op.toFixed(3);c.style.zIndex=String(AN-i);
+    c.style.opacity=op.toFixed(3);c.style.zIndex=String(AN-i);c.style.pointerEvents=op<.5?'none':'';
   });
   $('acount').textContent=pad(clamp(Math.round(p)+1,1,AN))+' / '+pad(AN);
 }
@@ -1527,7 +1566,7 @@ function projectHTML(p,pv){
     return out.length>1?`<div class="xp-pair${out.length>2?' xp-tri':''}">${out.join('')}</div>`:out.join('')};
   // le pagine mostrano solo le foto scelte nelle sezioni (Tobia, 26/10: pagine piu' corte ed equilibrate, niente foto aggiunte in automatico)
   let h=`<div class="xp-pan xp-intro"><div><button class="btn-o xp-back" data-go="cases">All cases</button><button class="xp-hint" data-projb="${pv.i}"><i class="ldr pv"><i></i></i><span>Scroll back to open the previous project, ${pv.title}</span></button><p class="xp-client">${p.cat}</p></div>
-    <div><h1 class="xp-name">${p.title}</h1>${yr(p)?`<p class="xp-year">${yr(p)}</p>`:''}<p class="xp-lead">${p.short}</p>
+    <div><h1 class="xp-name${p.title.length>13?' long':''}">${p.title}</h1>${yr(p)?`<p class="xp-year">${yr(p)}</p>`:''}<p class="xp-lead">${p.short}</p>
     <div class="xp-meta">${[['Client',p.client],['Type',p.kind],['Role',p.role],['Team',p.team],['Duration',p.dur]].filter(([,v])=>v&&v!=='—').map(([l,v])=>`<div>${l}<b>${v}</b></div>`).join('')}</div>${p.links?`<div class="xp-links">${p.links.map(([t,u])=>`<a class="btn-o" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`:''}</div></div>`;
   // la prima immagine e' sempre orizzontale con margini sopra e sotto, mai a tutto schermo (Tobia, 27/10)
   const g0=p.gal[0],f0=form(g0[1]),r0=Math.min(f0?f0.r:(DIM[g0[0]]||1.778),1.8);
@@ -1605,7 +1644,7 @@ function openProject(i,dir=1){
   XP.b=0;XP.bt=0;XP.top0=performance.now()+700;XP.x=0;XP.qs=0;XP.q=0;XP.last=0;XP.i=i;XP.armed=true;
   document.querySelectorAll('#pj .rv').forEach(el=>rvIO.observe(el));
   document.querySelectorAll('#pj video').forEach(v=>vidIO.observe(v));
-  go('project');
+  go('project');setURL('#/'+slugOf(p),p.title);
   xpMeasure();
   XP.track.querySelectorAll('img').forEach(im=>{if(!im.complete)im.addEventListener('load',xpMeasure,{once:true})});
   if(nk){const im=new Image();im.src=PIMG(nk)}
@@ -1664,28 +1703,32 @@ gsap.timeline({scrollTrigger:{trigger:'#arch',start:'top top',end:'bottom bottom
 function aimAt(i){const p=P[i];const ty=-p.ry;gsap.to(rot,{x:Math.asin(p.y/R)*180/Math.PI,y:ty+Math.round((rot.y-ty)/360)*360,duration:1.15,ease:'power3.inOut',overwrite:true})}
 
 /* indicatori di percorso */
+/* tappe del racconto in home, in secondi della timeline: ogni gesto di scroll porta alla prossima */
+const BEATS={me:1.9,forms:4.4,island:6,people:8.6,cases:10.8};
 const STEPS=[['world','World'],['me','Me'],['cases','Cases'],['archive','Archive'],['contact','Contact']];
-const railEl=$('rail');railEl.innerHTML=STEPS.map(x=>`<button data-s="${x[0]}"><span>${x[1]}</span><i></i></button>`).join('');
+const railEl=$('rail');railEl.innerHTML=STEPS.map(x=>`<button data-s="${x[0]}" aria-label="${x[1]}"><span>${x[1]}</span><i></i></button>`).join('');
 const railB=[...railEl.children];let curStep='';
 function stepY(k){const st=heroTL.scrollTrigger,len=st.end-st.start,d=heroTL.duration();
-  if(k==='world')return 0;if(k==='me')return st.start+(1.9/d)*len;if(k==='cap')return st.start+(8.95/d)*len;if(k==='cases')return st.start+(10.9/d)*len;
+  if(k==='world')return 0;if(k in BEATS)return Math.round(st.start+(BEATS[k]/d)*len);
   if(k==='archive')return $('arch').getBoundingClientRect().top+scrollY;return $('meet').getBoundingClientRect().top+scrollY-innerHeight*.3}
-railEl.onclick=e=>{const b=e.target.closest('button');if(b&&!focused)scrollTo({top:stepY(b.dataset.s),behavior:'smooth'})};
+railEl.onclick=e=>{const b=e.target.closest('button');if(b&&!focused)travel(stepY(b.dataset.s))};
 // posizioni delle sezioni misurate solo quando cambia il layout, non a ogni frame (evita layout forzati nel loop)
-let yArch=0,yMeet=0,docH=0;
-function measureY(){if(document.body.dataset.page!=='home')return;yArch=$('arch').getBoundingClientRect().top+scrollY;yMeet=$('meet').getBoundingClientRect().top+scrollY;docH=document.documentElement.scrollHeight}
+let yArch=0,yMeet=0,yPre=1e9,docH=0;
+/* velo dietro all'header solo dove il testo ci scorre sotto */
+const hdr=()=>{const g=document.body.dataset.page;document.body.classList.toggle('hdr',g==='home'?scrollY>yPre-20:g!=='project'&&scrollY>8)};addEventListener('scroll',hdr,{passive:true});
+function measureY(){if(document.body.dataset.page!=='home')return;yArch=$('arch').getBoundingClientRect().top+scrollY;yMeet=$('meet').getBoundingClientRect().top+scrollY;yPre=$('pre').getBoundingClientRect().top+scrollY;docH=document.documentElement.scrollHeight}
 ScrollTrigger.addEventListener('refresh',measureY);
 function railUpdate(){if(document.body.dataset.page!=='home')return;
   const st=heroTL.scrollTrigger,t=(scrollY-st.start)/(st.end-st.start)*heroTL.duration();
   const mid=scrollY+innerHeight*.5;let k;
   if(mid>=yMeet||scrollY+innerHeight>=docH-4)k='contact';
   else if(mid>=yArch)k='archive';
-  else k=t<1.2?'world':t<10.2?'me':'cases';
+  else k=t<1.2?'world':t<9.6?'me':'cases';
   if(k!==curStep){curStep=k;railB.forEach(b=>b.classList.toggle('on',b.dataset.s===k));$('chint').classList.toggle('on',k==='cases'&&S.wo>.9)}
   else if(k==='cases')$('chint').classList.toggle('on',S.wo>.9)}
 
 
-function goStage(){if(focused||scrollY>40)return;const st=heroTL.scrollTrigger;scrollTo({top:st.start+(1.9/heroTL.duration())*(st.end-st.start),behavior:'smooth'})}
+function goStage(){if(focused||scrollY>40)return;travel(stepY('me'))}
 function focusCard(i){
   if((focused&&i===idx)||scrollY>40||S.aim>.001)return;
   const first=!focused;
@@ -1752,67 +1795,78 @@ let lastT=performance.now();
    ===================================================================== */
 const cwid=()=>document.documentElement.clientWidth;
 const cardR=()=>{const sc=CS*PERSP/(PERSP-R-PUSH),cx=cwid()*(.5+SH/100),cy=innerHeight*(.5-SHY/100);return{left:cx-330*sc,top:cy-220*sc,width:660*sc,height:440*sc,borderRadius:0}};
-const landR=cx=>{const w=Math.min(cwid()*.4,600),h=w*.6;return{left:cx-w/2,top:innerHeight/2-h/2,width:w,height:h,borderRadius:0}};
+const landR=cx=>{const w=Math.min(cwid()*.44,innerHeight*.9,760),h=w/1.5;return{left:cx-w/2,top:innerHeight/2-h/2,width:w,height:h,borderRadius:0}};
 const kkk=()=>Math.max(.5,Math.min(1,innerHeight*.62/440));
-const centerR=()=>{const d=slideDims(),c=$('car').getBoundingClientRect();return{left:(c.width?c.left+c.width/2:cwid()/2)-d.w/2,top:innerHeight*.56-d.h/2,width:d.w,height:d.h,borderRadius:0}};
+const centerR=()=>{const d=slideDims(),c=$('car').getBoundingClientRect();return{left:(c.width?c.left+c.width/2:cwid()/2)-d.w/2,top:innerHeight*.57-d.h/2,width:d.w,height:d.h,borderRadius:0}};
 const cxS=()=>cwid()*(.5+SH/100);
 gsap.set(['#c1','#c2','#c3'],{autoAlpha:0,y:24,yPercent:matchMedia('(max-width:760px)').matches?0:-50});
 gsap.set('#vwin',{autoAlpha:0});
 gsap.set(['#vcap','#vchips'],{y:16});gsap.set('#vcap',{yPercent:-58});   // testo al centro dello schermo
 gsap.set('#works',{autoAlpha:0});
 const E='sine.inOut';
-const heroTL=gsap.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#pin',start:'top top',end:'bottom bottom',scrub:1.1,invalidateOnRefresh:true}})
+const heroTL=gsap.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#pin',start:'top top',end:'bottom bottom',scrub:.35,invalidateOnRefresh:true}})
  .to('#greeting',{opacity:0,duration:1,ease:'power2.out'},0)
- .to('#hint',{opacity:0,duration:.4},0)
+ .to(['#hint','#hello'],{opacity:0,duration:.4},0)
  .to(S,{aim:1,duration:1.6},0)                                   // la sfera ruota fino alla card "me."
  .to(S,{push:PUSH,f:1,sh:1,duration:1.6},0)                      // stessa inquadratura della card cliccata
  .to(S,{s:1,duration:1.6},0)                                     // fuoco solo su "me.", le altre molto sfocate
  .to(S,{roll:-6,gz:.05,duration:1.6},0)                          // lo sfondo ruota: la camera si aggancia alla card
  .to('#c1',{autoAlpha:1,y:0,duration:.9,ease:'power2.out'},.7)
- .to('#c1',{autoAlpha:0,y:-36,duration:.7,ease:'power2.in'},2.4)
- .to(S,{oth:1,duration:.8},2.5)                                  // le altre card spariscono
- .to('#vwin',{autoAlpha:1,duration:.2,ease:'none'},3.2)          // la finestra prende il posto della card
- .to('#hub',{opacity:0,duration:.2,ease:'none'},3.3)
- .to(S,{hubO:0,duration:.2,ease:'none'},3.3)
- .fromTo('#vwin',{left:()=>cardR().left,top:()=>cardR().top,width:()=>cardR().width,height:()=>cardR().height,borderRadius:()=>cardR().borderRadius},{left:()=>landR(cxS()).left,top:()=>landR(0).top,width:()=>landR(0).width,height:()=>landR(0).height,borderRadius:0,duration:1.3},3.3)   // la card diventa orizzontale, sul posto
- .to('#c2',{autoAlpha:1,y:0,duration:.6,ease:'power2.out'},3.9)
- .to(S,{roll:-14,gz:.25,duration:1.4},3.6)
- .to('#c2',{autoAlpha:0,y:-36,duration:.45,ease:'power2.in'},4.6)  // prima frase...
- .to('#c3',{autoAlpha:1,y:0,duration:.6,ease:'power2.out'},4.9)    // ...seconda frase
- .to('#c3',{autoAlpha:0,y:-36,duration:.45,ease:'power2.in'},5.6)  // si toglie il testo...
- .to('#vwin',{left:()=>landR(cwid()/2).left,duration:1.1},5.75)    // ...il frame va al centro
- .to('#vwin',{left:0,top:0,width:()=>cwid(),height:()=>innerHeight,borderRadius:0,duration:1.7},6.8)   // si ingrandisce
- .to(S,{v:1,roll:-30,gz:.7,duration:1.7},6.8)                    // e il video parte
- .to(['#vcap','#vchips'],{opacity:1,y:0,duration:.6,stagger:.15},8.3)
- .to({},{duration:1},8.5)
- .to(['#vcap','#vchips'],{opacity:0,duration:.4},9.3)
- .to('#vwin',{left:()=>centerR().left,top:()=>centerR().top,width:()=>centerR().width,height:()=>centerR().height,borderRadius:()=>centerR().borderRadius,duration:1.3},9.5)   // si rimpicciolisce e diventa la card centrale di Selected cases
- .to(S,{v:0,duration:1.3},9.5)
- .to('#works',{autoAlpha:1,duration:.4,ease:'none'},10.7)
- .to(S,{wo:1,duration:.3},10.7)
- .to('#vwin',{autoAlpha:0,duration:.3,ease:'none'},11)
- .to({},{duration:1.8},11.4);
-/* calamita della home (Tobia, 29/10): dal punto di partenza il primo scroll in giu' porta dritto alla card "me" (e da "people in the center" ai Selected cases),
-   il primo in su riporta all'inizio; durante il viaggio l'input e' fermo, cosi' nessuno resta incastrato a meta' */
-(()=>{let on=false,lastIn=0;
-  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-  function fly(y){on=true;const y0=scrollY,d=y-y0,T=RM?0:1100,t0=performance.now();
-    const step=now=>{const k=T?Math.min(1,(now-t0)/T):1;scrollTo(0,y0+d*ease(k));
+ .to('#c1',{autoAlpha:0,y:-36,duration:.6,ease:'power2.in'},2.1)
+ .to(S,{oth:1,duration:.7},2.2)                                  // le altre card spariscono
+ .to('#vwin',{autoAlpha:1,duration:.2,ease:'none'},2.8)          // la finestra prende il posto della card, stessa misura
+ .to('#hub',{opacity:0,duration:.2,ease:'none'},2.9)
+ .to(S,{hubO:0,duration:.2,ease:'none'},2.9)
+ .fromTo('#vwin',{left:()=>cardR().left,top:()=>cardR().top,width:()=>cardR().width,height:()=>cardR().height},{left:()=>landR(cxS()).left,top:()=>landR(0).top,width:()=>landR(0).width,height:()=>landR(0).height,duration:.9},2.9)
+ .to('#c2',{autoAlpha:1,y:0,duration:.7,ease:'power2.out'},3.3)
+ .to(S,{roll:-14,gz:.25,duration:1.2},3)                         // TAPPA forms (4.4)
+ .to('#c2',{autoAlpha:0,y:-36,duration:.4,ease:'power2.in'},4.6)
+ .to('#c3',{autoAlpha:1,y:0,duration:.6,ease:'power2.out'},5.1)  // TAPPA island (6)
+ .to('#c3',{autoAlpha:0,y:-36,duration:.4,ease:'power2.in'},6.2)
+ .to('#vwin',{left:0,top:0,width:()=>cwid(),height:()=>innerHeight,duration:1.4},6.4)   // da li' si apre a tutto schermo, senza fermarsi al centro
+ .to(S,{v:1,roll:-30,gz:.7,duration:1.4},6.4)
+ .to(['#vcap','#vchips'],{opacity:1,y:0,duration:.5,stagger:.12},7.7)                   // TAPPA people (8.6)
+ .to(['#vcap','#vchips'],{opacity:0,duration:.35},8.8)
+ .to('#vwin',{left:()=>centerR().left,top:()=>centerR().top,width:()=>centerR().width,height:()=>centerR().height,duration:1.2},9)   // si rimpicciolisce e diventa la card centrale di Selected cases
+ .to(S,{v:0,duration:1.2},9)
+ .to('#works',{autoAlpha:1,duration:.4,ease:'none'},10.1)
+ .to(S,{wo:1,duration:.3},10.1)
+ .to('#vwin',{autoAlpha:0,duration:.3,ease:'none'},10.4)         // TAPPA cases (10.8)
+ .to({},{duration:.6},10.8);
+/* HOME A TAPPE: sfera -> me -> tangible forms -> island -> people -> Selected cases.
+   Un gesto (rotella, trackpad, frecce) = una tappa, in su e in giu'. Prima la calamita copriva solo la prima e l'ultima:
+   in mezzo si restava fermi su schermate vuote o a meta' animazione. Dai Selected cases in poi lo scroll e' libero. */
+let travel=y=>scrollTo(0,y);
+(()=>{let on=false,arr=0,lastIn=0,lastD=0,below=false,held=false,idle=0;
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,stops=()=>[0,...Object.keys(BEATS).map(stepY)];
+  function fly(y){on=true;arr=0;const y0=scrollY,d=y-y0,T=RM?0:Math.min(1700,950+Math.abs(d)/innerHeight*60),t0=performance.now();
+    const step=now=>{if(document.body.dataset.page!=='home'){on=false;return}
+      const k=T?clamp((now-t0)/T,0,1):1;scrollTo(0,y0+d*ease(k));
       if(k<1)return requestAnimationFrame(step);
-      const t1=performance.now(),wait=()=>{const n=performance.now();if(n-lastIn>220&&n-t1>380)on=false;else requestAnimationFrame(wait)};wait()};   // aspetta che finisca l'inerzia del trackpad
+      arr=performance.now();const wait=()=>{if(!on)return;const n=performance.now();if(n-lastIn>160&&n-arr>250)on=false;else requestAnimationFrame(wait)};wait()};
     requestAnimationFrame(step)}
-  function want(dir,e){if(document.body.dataset.page!=='home'||focused||locked())return;
-    if(on){lastIn=performance.now();e.preventDefault();e.stopImmediatePropagation();return}
-    const me=stepY('me'),cap=stepY('cap'),cs=stepY('cases');
-    const go=y=>{e.preventDefault();e.stopImmediatePropagation();lastIn=performance.now();fly(y)};
-    if(dir>0&&scrollY<me-2)go(me);
-    else if(dir<0&&scrollY>2&&scrollY<=me+2)go(0);
-    else if(dir>0&&scrollY>=cap-2&&scrollY<cs-2)go(cs);          // dopo "people in the center" si arriva dritti ai Selected cases (Tobia, 31/10)
-    else if(dir<0&&scrollY>cap+2&&scrollY<=cs+2)go(cap)}
+  travel=fly;
+  // un gesto nuovo si riconosce dall'inerzia: scatto di rotella, spinta piu' forte della precedente, o una pausa
+  const fresh=(e,n)=>{if(e.type!=='wheel')return !e.repeat;const d=Math.abs(e.deltaY);
+    return e.deltaMode===1||(d>=90&&d===lastD)||(d>30&&d>lastD*1.4+4)||n-lastIn>400};
+  function want(dir,e){if(!dir||document.body.dataset.page!=='home'||focused||locked()||e.ctrlKey||e.metaKey)return;
+    const n=e.timeStamp||performance.now(),hit=()=>{e.preventDefault();e.stopImmediatePropagation();lastIn=n;lastD=Math.abs(e.deltaY||0)};
+    if(on){const f=arr&&n-arr>420&&fresh(e,n);if(!f){hit();return}on=false}
+    else if(e.type==='wheel'&&scrollY<=stepY('cases')+2&&!fresh(e,n)){hit();return}   // coda dell'inerzia: non e' un gesto nuovo
+    const st=stops(),end=st[st.length-1],y=scrollY;if(y>end+80)below=true;
+    if(dir>0){if(y<end-2){hit();fly(st.find(s=>s>y+2))}return}
+    if(below&&y+Math.min(0,e.deltaY||-innerHeight*.8)<=end+2){below=false;hit();fly(end);return}   // risalendo dall'archivio ci si ferma sempre ai Selected cases
+    if(y>2&&y<=end+2){hit();fly([...st].reverse().find(s=>s<y-2)??0)}}
   addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<Math.abs(e.deltaX))return;want(Math.sign(e.deltaY),e)},{passive:false,capture:true});
-  addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,[contenteditable]'))return;
+  addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,[contenteditable]')||(e.key===' '&&e.target.closest&&e.target.closest('button,a')))return;
     const dn=['ArrowDown','PageDown',' '].includes(e.key)&&!e.shiftKey,up=['ArrowUp','PageUp'].includes(e.key)||(e.key===' '&&e.shiftKey);
     if(dn||up)want(dn?1:-1,e)},{capture:true});
+  // dito o barra di scorrimento lasciati a meta': si va da soli alla tappa piu' vicina
+  addEventListener('pointerdown',()=>held=true,{capture:true});addEventListener('touchstart',()=>held=true,{passive:true});
+  const settle=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(on||held||focused||document.body.dataset.page!=='home')return;
+    const st=stops(),y=scrollY;if(y>st[st.length-1]-3)return;const s=st.reduce((a,b)=>Math.abs(b-y)<Math.abs(a-y)?b:a);if(Math.abs(s-y)>3)fly(s)},320)};
+  ['pointerup','pointercancel','touchend','touchcancel','blur'].forEach(t=>addEventListener(t,()=>{held=false;settle()}));
+  addEventListener('scroll',settle,{passive:true});
 })();
 /* card me: la parola prima di "designer" cambia ogni 2.4 s */
 (()=>{const rw=document.querySelector('#c1 .rw');if(!rw)return;const b=rw.firstElementChild,w=[...b.children];let k=0;
@@ -1821,34 +1875,50 @@ const heroTL=gsap.timeline({defaults:{ease:E},scrollTrigger:{trigger:'#pin',star
   setInterval(()=>{if(RM)return;k++;set(k,true);if(k===w.length-1)setTimeout(()=>{k=0;set(0,false)},760)},2400);
   addEventListener('resize',()=>set(k,false));
 })();
-/* teaser provvisorio: la foto mostrata dipende dalla posizione nella timeline (ease in-out = lente, veloci, lente) */
-const VS_KEYS=['i-cover','on-cover','h-cover','g-1','q-cover','b-cover','w-cover','z-cover','co-rec','h-pad','q-3','b-1','g-6','w-4','ok-2','q-6','z-3','b-2','g-3','q-4'];
+/* teaser (in attesa dei video): ogni frase ha la sua immagine, ferma mentre si legge; tra una tappa e l'altra i progetti scorrono veloci.
+   forme tangibili = i pezzi di Zeitknot, isola = la costa del Sinis, persone = la festa di Fuocosacro; alla fine la copertina del primo progetto scelto */
+const VS_AT=[[2.6,'z-cover'],[4.75,'ok-2'],[4.95,'w-cover'],[5.15,'g-6'],[6.45,'h-f4'],[6.65,'b-cover'],[6.85,'q-3'],[7.05,'co-rec'],[7.25,'fs-dusk'],[9.05,null]];
 const vsEl=$('vshow'),f0=featured[0];
-vsEl.innerHTML=VS_KEYS.filter(k=>!f0.local.includes('/'+k+'.')).map(k=>`<i data-src="${WEBS(k)}"></i>`).join('')+`<i data-src="${f0.local}" style="background-position:${f0.pos||'center'}"></i>`;
+vsEl.innerHTML=VS_AT.map(([,k])=>`<i data-src="${k?WEB(k):f0.local}"${k?'':` style="background-position:${f0.pos||'center'}"`}></i>`).join('');
 const vsI=[...vsEl.children];let vsCur=-1;
+const vsLoad=()=>vsI.forEach(el=>{if(el._r)return;el._r=1;const im=new Image();im.src=el.dataset.src;(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>el.style.backgroundImage=`url('${el.dataset.src}')`)});
+setTimeout(vsLoad,3500);addEventListener('scroll',vsLoad,{passive:true,once:true});
 gsap.ticker.add(()=>{
   if(document.body.dataset.page!=='home'||vwin.classList.contains('ok'))return;
-  const t=heroTL.time();if(t<3||t>11.2)return;
-  const z=clamp((t-9.3)/1.3,0,1);vsEl.style.setProperty('--z',z.toFixed(3));   // rimpicciolendo, il velo scuro diventa la sfumatura della card
-  const p=clamp((t-3.3)/(9.2-3.3),0,1),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,k=Math.round(e*(vsI.length-1));
+  const t=heroTL.time();if(t<2.5||t>10.9)return;
+  vsEl.style.setProperty('--z',clamp((t-9)/1.2,0,1).toFixed(3));   // rimpicciolendo nasce la sfumatura della card
+  vsEl.style.setProperty('--d',(clamp((t-7.2)/.6,0,1)*(1-clamp((t-8.8)/.4,0,1))).toFixed(3));   // velo scuro solo dietro alla frase
+  let k=0;VS_AT.forEach(([at],j)=>{if(t>=at)k=j});
   if(k===vsCur)return;vsCur=k;
-  for(let j=k;j<Math.min(vsI.length,k+3);j++){const el=vsI[j];if(!el.style.backgroundImage)el.style.backgroundImage=`url('${el.dataset.src}')`}
   vsI.forEach((el,j)=>el.classList.toggle('on',j===k));
 });
 
 /* =====================================================================
    NAVIGAZIONE
    ===================================================================== */
+/* ogni pagina e ogni progetto ha il suo indirizzo (#/cases, #/hive): si condivide, e il tasto Indietro torna dove eri */
+const TITLE=document.title,PT={cases:'Cases',framework:'Framework',about:'About'},POS={};let popping=false;
+try{history.scrollRestoration='manual'}catch(e){}
+function setURL(h,name){document.title=name?name+' · Tobia Seu':TITLE;
+  if(!popping&&(location.hash||'#/')!==h)history.pushState(null,'',h==='#/'?location.pathname+location.search:h)}
+function route(first){const h=location.hash.replace(/^#\/?/,''),i=projects.findIndex(p=>slugOf(p)===h),to=PT[h]?h:'home';
+  const run=()=>{popping=true;try{i>=0?openProject(i):go(to)}finally{popping=false}
+    if(!first&&i<0&&POS[to])requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,POS[to])))};
+  if(first||turning)run();else turnPage(i>=0?1:dirTo(to),run)}
+addEventListener('popstate',()=>route(false));
 function go(p){
+  const was=document.body.dataset.page;if(was!==p)POS[was]=scrollY;
+  if(p!=='project')setURL(p==='home'?'#/':'#/'+p,PT[p]);
   unfocus();
   document.body.dataset.page=p;
-  document.querySelectorAll('.nav-pill span').forEach(s=>s.classList.toggle('on',s.dataset.p===(p==='project'?'cases':p)));   // dentro un progetto resta acceso Cases
+  document.querySelectorAll('.nav-pill a').forEach(s=>{const on=s.dataset.p===(p==='project'?'cases':p);s.classList.toggle('on',on);on?s.setAttribute('aria-current','page'):s.removeAttribute('aria-current')});   // dentro un progetto resta acceso Cases
   ScrollTrigger.getAll().forEach(t=>p==='home'?t.enable():t.disable());
-  scrollTo(0,0);setKind(null);
+  scrollTo(0,0);setKind(null);hdr();
   requestAnimationFrame(()=>{layout();ScrollTrigger.refresh();fitCaps()});
 }
 document.addEventListener('click',e=>{
-  const t=e.target;
+  const t=e.target;if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const jp=t.closest('[data-jump]');if(jp){travel(stepY(jp.dataset.jump));return}
   const ft=t.closest('.ftog');if(ft){setFP(ft.getAttribute('aria-expanded')!=='true');return}
   const fb=t.closest('[data-f]');if(fb){setFilter(fb.dataset.f);return}
   const vb=t.closest('[data-v]');if(vb){setView(vb.dataset.v);return}
@@ -1860,7 +1930,7 @@ document.addEventListener('click',e=>{
   const pb=t.closest('[data-projb]');if(pb){e.preventDefault();open(+pb.dataset.projb,-1);return}
   const pj=t.closest('[data-proj]');if(pj){e.preventDefault();open(+pj.dataset.proj);return}
   const lr=t.closest('.lrow');if(lr){open(+lr.dataset.i);return}
-  const pc=t.closest('.pc,.ls');if(pc&&!t.closest('button,a')){open(+pc.dataset.i);return}
+  const pc=t.closest('.pc,.ls,.acard');if(pc&&!t.closest('button,a')){open(+pc.dataset.i);return}
   const g=t.closest('[data-go]');
   if(g){e.preventDefault();const to=g.dataset.go;if(to===document.body.dataset.page&&to!=='project'){scrollTo({top:0,behavior:'smooth'});return}turnPage(dirTo(to),()=>go(to));return}
   const sc=t.closest('[data-scroll]');
@@ -1877,7 +1947,7 @@ addEventListener('resize',()=>{
   if(LITE){if(innerWidth===lastW)return;lastW=innerWidth}   // su mobile la barra degli indirizzi cambia l'altezza a ogni scroll: si ricalcola solo se cambia la larghezza
   layout();ScrollTrigger.refresh()});
 rebuild();
-go('home');
+route(true);
 
 /* =====================================================================
    INGRESSO: aspetta font e copertine decodificate (max ~2.2 s), poi la sfera si compone
